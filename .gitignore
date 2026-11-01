@@ -41,7 +41,7 @@ out/
 *.stackdump
 
 # IDE files
-# .vscode/
+.vscode/
 .vs/
 .idea/
 *.swp
