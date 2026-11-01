@@ -2,27 +2,30 @@
 
 int main(void)
 {
-    // Initialization
-    //--------------------------------------------------------------------------------------
     const int screenWidth = 800;
     const int screenHeight = 800;
-
-    InitWindow(screenWidth, screenHeight, "raylib [core] example - basic window");
-
+    InitWindow(screenWidth, screenHeight, "stupid sub hunt");
     SetTraceLogLevel(LOG_DEBUG); // Raylib logs
-
     SetExitKey(KEY_NULL); // Disable default exit key (ESC)
     SetTargetFPS(30);
 
-    //--------------------------------------------------------------------------------------
+    // TODO: Check if all sprites are loaded and valid
 
-    // Main game loop
-    while (!WindowShouldClose())    // Detect window close button or ESC key
+    // TODO: When checks are ok, start initializing everything else
+
+    // FIXME: testing todotree
+    
+    // BUG: testing todotree
+
+    enum class GameState { MENU, SETTINGS, PLAYING, GAMEOVER };
+    GameState currentState = GameState::MENU;
+
+
+    while (!WindowShouldClose())
     {
         // Update
         //----------------------------------------------------------------------------------
-        // TODO: Update your variables here
-        //----------------------------------------------------------------------------------
+
 
         // Draw
         //----------------------------------------------------------------------------------
@@ -35,10 +38,7 @@ int main(void)
         //----------------------------------------------------------------------------------
     }
 
-    // De-Initialization
-    //--------------------------------------------------------------------------------------
-    CloseWindow();        // Close window and OpenGL context
-    //--------------------------------------------------------------------------------------
+    CloseWindow();
 
     return 0;
 }

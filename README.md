@@ -2,6 +2,8 @@
 
 Experiments with raylib
 
+## STATUS: Experiment in progress..
+
 ## Setup
 
 Clone dependencies manually.
