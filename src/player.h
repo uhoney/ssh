@@ -12,8 +12,8 @@ public:
   Player();
   ~Player();
 
+  void Update(float);
   void Draw();
-
   void UnloadResources();
 };
 

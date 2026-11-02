@@ -2,7 +2,9 @@
 #include "raylib.h"
 #include <stdexcept>
 
-Player::Player() : texture{LoadTexture("res\\destroyer.png")}
+Player::Player()
+    : texture{LoadTexture("res\\destroyer.png")},
+      position{Vector2{110.0f, 45.0f}}
 {
   if (!IsTextureValid(texture))
   {
@@ -12,7 +14,19 @@ Player::Player() : texture{LoadTexture("res\\destroyer.png")}
 
 Player::~Player() {};
 
-void Player::Draw() { DrawTexture(texture, 300, 45, WHITE); };
+void Player::Update(float deltaTime)
+{
+  if (IsKeyDown(KEY_LEFT))
+  {
+    position.x -= 50.0f * deltaTime;
+  }
+  if (IsKeyDown(KEY_RIGHT))
+  {
+    position.x += 50.0f * deltaTime;
+  }
+};
+
+void Player::Draw() { DrawTexture(texture, position.x, position.y, WHITE); };
 
 void Player::UnloadResources()
 {
