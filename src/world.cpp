@@ -2,6 +2,8 @@
 #include "raylib.h"
 #include <stdexcept>
 
+// Kinda like brace initialization, initializes directly without first assigning
+// garbage values
 World::World() : background{LoadTexture("res\\background.png")}
 {
   if (!IsTextureValid(background))
@@ -16,6 +18,10 @@ void World::Draw() { DrawTexture(background, 0, 0, WHITE); }
 
 void World::UnloadResources()
 {
-  UnloadTexture(background);
-  TraceLog(LOG_DEBUG, "Unloaded world resources");
+  if (background.id != 0)
+  {
+    UnloadTexture(background);
+    background = {};
+    TraceLog(LOG_DEBUG, "Unloaded world resources");
+  }
 }

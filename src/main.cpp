@@ -1,3 +1,5 @@
+#include "enemy.h"
+#include "player.h"
 #include "raylib.h"
 #include "world.h"
 
@@ -10,7 +12,10 @@ int main(void)
   SetExitKey(KEY_NULL);        // Disable default exit key (ESC)
   SetTargetFPS(30);
 
+  // Initialize game objects
   World world;
+  Enemy enemy;
+  Player player;
 
   while (!WindowShouldClose())
   {
@@ -23,12 +28,16 @@ int main(void)
 
     ClearBackground(RAYWHITE);
     world.Draw();
+    player.Draw();
+    enemy.Draw();
 
     // ----------------------------------------------------------------------------------
     EndDrawing();
   }
 
   world.UnloadResources();
+  player.UnloadResources();
+  enemy.UnloadResources();
   CloseWindow();
 
   return 0;

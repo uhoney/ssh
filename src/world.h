@@ -11,8 +11,11 @@ public:
   World();
   ~World();
 
-  void Draw();            // Draw the world
-  void UnloadResources(); // Unload all sprites and resources
+  // Draw background (and other 'world' elements)
+  void Draw();
+
+  // Unload sprites "safely"
+  void UnloadResources();
 };
 
 #endif
