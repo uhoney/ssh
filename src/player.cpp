@@ -1,16 +1,8 @@
 #include "player.h"
 #include "raylib.h"
-#include <stdexcept>
 
-Player::Player()
-    : texture{LoadTexture("res\\destroyer.png")},
-      position{Vector2{110.0f, 45.0f}}
-{
-  if (!IsTextureValid(texture))
-  {
-    throw std::runtime_error("Failed to load player texture");
-  }
-};
+Player::Player(const Texture2D &player)
+    : texture{&player}, position{110.0f, 45.0f} {};
 
 Player::~Player() {};
 
@@ -26,16 +18,7 @@ void Player::Update(float deltaTime)
   }
 };
 
-void Player::Draw() { DrawTexture(texture, position.x, position.y, WHITE); };
-
-void Player::UnloadResources()
+void Player::Draw() const
 {
-  if (texture.id != 0)
-  {
-    UnloadTexture(texture);
-    // This is correct. This does a value initialization of the struct, which
-    // sets all members to zero what ever the type is.
-    texture = {};
-    TraceLog(LOG_INFO, "Unloaded player resources");
-  }
+  DrawTexture(*texture, position.x, position.y, WHITE);
 };

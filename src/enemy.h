@@ -5,19 +5,16 @@
 class Enemy
 {
 private:
-  Texture2D texture;
+  const Texture2D texture;
   Vector2 position;
   int heading;
 
 public:
-  Enemy();
+  Enemy(const Texture2D &);
   ~Enemy();
 
-  void Draw();
   void Update(float);
-
-  // Unload sprites "safely"
-  void UnloadResources();
+  void Draw() const;
 };
 
 #endif

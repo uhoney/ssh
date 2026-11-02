@@ -1,4 +1,0 @@
-heights in sprites
-sky 118
-sea 452
-ground 230

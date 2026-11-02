@@ -5,17 +5,14 @@
 class World
 {
 private:
-  Texture2D background;
+  const Texture2D *background;
 
 public:
-  World();
+  World(const Texture2D &);
   ~World();
 
-  // Draw background (and other 'world' elements)
-  void Draw();
-
-  // Unload sprites "safely"
-  void UnloadResources();
+  void DrawBackground() const;
+  void DrawForeground() const;
 };
 
 #endif

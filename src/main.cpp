@@ -1,4 +1,5 @@
-#include "enemy.h"
+// #include "enemy.h"
+#include "assetloader.h"
 #include "player.h"
 #include "raylib.h"
 #include "world.h"
@@ -12,10 +13,19 @@ int main(void)
   SetExitKey(KEY_NULL);        // Disable default exit key (ESC)
   SetTargetFPS(30);
 
-  // Initialize game objects
-  World world;
-  Enemy enemy;
-  Player player;
+  AssetLoader assetloader;
+  if (!assetloader.LoadTextures())
+  {
+    CloseWindow();
+    return -1;
+  }
+
+  //
+  // Initialize world and game objects
+  World world(assetloader.background);
+
+  Player player(assetloader.player);
+  // Enemy enemy;
 
   while (!WindowShouldClose())
   {
@@ -28,17 +38,20 @@ int main(void)
     BeginDrawing();
 
     ClearBackground(RAYWHITE);
-    world.Draw();
+
+    world.DrawBackground();
     player.Draw();
-    enemy.Draw();
+    // enemy.Draw();
+
+    // world.DrawForeground();
 
     // ----------------------------------------------------------------------------------
     EndDrawing();
   }
 
-  world.UnloadResources();
-  player.UnloadResources();
-  enemy.UnloadResources();
+  // TODO: unload textures and other resources
+  assetloader.FreeTextures();
+
   CloseWindow();
 
   return 0;

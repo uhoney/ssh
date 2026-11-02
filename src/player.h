@@ -5,16 +5,15 @@
 class Player
 {
 private:
-  Texture2D texture;
+  const Texture2D *texture;
   Vector2 position;
 
 public:
-  Player();
+  Player(const Texture2D &);
   ~Player();
 
   void Update(float);
-  void Draw();
-  void UnloadResources();
+  void Draw() const;
 };
 
 #endif
