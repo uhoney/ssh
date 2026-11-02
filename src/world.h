@@ -5,7 +5,7 @@
 class World
 {
 private:
-  Texture2D background{};
+  Texture2D background;
 
 public:
   World();

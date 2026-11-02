@@ -1,5 +1,6 @@
 #include "enemy.h"
 #include "raylib.h"
+#include <cstdlib>
 #include <stdexcept>
 
 Enemy::Enemy() : texture{LoadTexture("res\\submarine.png")}
@@ -8,11 +9,12 @@ Enemy::Enemy() : texture{LoadTexture("res\\submarine.png")}
   {
     throw std::runtime_error("Failed to load enemy texture");
   }
+
+  heading = 1;
+  position = {200.0f, 200.0f};
 };
 
 Enemy::~Enemy() {}
-
-void Enemy::Draw() { DrawTexture(texture, 250, 250, WHITE); }
 
 void Enemy::UnloadResources()
 {
