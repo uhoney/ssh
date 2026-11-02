@@ -1,44 +1,35 @@
 #include "raylib.h"
+#include "world.h"
 
 int main(void)
 {
-    const int screenWidth = 800;
-    const int screenHeight = 800;
-    InitWindow(screenWidth, screenHeight, "stupid sub hunt");
-    SetTraceLogLevel(LOG_DEBUG); // Raylib logs
-    SetExitKey(KEY_NULL); // Disable default exit key (ESC)
-    SetTargetFPS(30);
+  const int screenWidth = 600;
+  const int screenHeight = 600;
+  InitWindow(screenWidth, screenHeight, "Stupid submarine hunt");
+  SetTraceLogLevel(LOG_DEBUG); // Raylib logs
+  SetExitKey(KEY_NULL);        // Disable default exit key (ESC)
+  SetTargetFPS(30);
 
-    // TODO: Check if all sprites are loaded and valid
+  World world;
 
-    // TODO: When checks are ok, start initializing everything else
+  while (!WindowShouldClose())
+  {
+    // Update
+    //----------------------------------------------------------------------------------
 
-    // FIXME: testing todotree
-    
-    // BUG: testing todotree
+    // Draw
+    //----------------------------------------------------------------------------------
+    BeginDrawing();
 
-    enum class GameState { MENU, SETTINGS, PLAYING, GAMEOVER };
-    GameState currentState = GameState::MENU;
+    ClearBackground(RAYWHITE);
+    world.Draw();
 
+    // ----------------------------------------------------------------------------------
+    EndDrawing();
+  }
 
-    while (!WindowShouldClose())
-    {
-        // Update
-        //----------------------------------------------------------------------------------
+  world.UnloadResources();
+  CloseWindow();
 
-
-        // Draw
-        //----------------------------------------------------------------------------------
-        BeginDrawing();
-
-            ClearBackground(RAYWHITE);
-
-
-        EndDrawing();
-        //----------------------------------------------------------------------------------
-    }
-
-    CloseWindow();
-
-    return 0;
+  return 0;
 }
