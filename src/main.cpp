@@ -22,7 +22,7 @@ int main(void)
 
   //
   // Initialize world and game objects
-  World world(assetloader.background);
+  World world(assetloader.background, assetloader.kelp);
 
   Player player(assetloader.player);
   // Enemy enemy;
@@ -43,13 +43,13 @@ int main(void)
     player.Draw();
     // enemy.Draw();
 
-    // world.DrawForeground();
+    world.DrawForeground();
 
     // ----------------------------------------------------------------------------------
     EndDrawing();
   }
 
-  // TODO: unload textures and other resources
+  // FIXME: unload textures and other resources
   assetloader.FreeTextures();
 
   CloseWindow();

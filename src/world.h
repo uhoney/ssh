@@ -6,9 +6,10 @@ class World
 {
 private:
   const Texture2D *background;
+  const Texture2D *kelp;
 
 public:
-  World(const Texture2D &);
+  World(const Texture2D &, const Texture2D &);
   ~World();
 
   void DrawBackground() const;

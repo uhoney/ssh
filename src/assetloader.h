@@ -8,6 +8,8 @@ public:
   Texture2D background{};
   Texture2D player{};
   Texture2D enemy{};
+  Texture2D barrel{};
+  Texture2D kelp{};
 
   AssetLoader();
   ~AssetLoader();

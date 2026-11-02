@@ -11,9 +11,11 @@ bool AssetLoader::LoadTextures()
   background = LoadTexture("res/background.png");
   player = LoadTexture("res/destroyer.png");
   enemy = LoadTexture("res/submarine.png");
+  barrel = LoadTexture("res/barrel.png");
+  kelp = LoadTexture("res/kelp.png");
 
   if (IsTextureValid(background) && IsTextureValid(player) &&
-      IsTextureValid(enemy))
+      IsTextureValid(enemy) && IsTextureValid(barrel) && IsTextureValid(kelp))
   {
     return true;
   }
@@ -28,7 +30,7 @@ bool AssetLoader::LoadTextures()
 void AssetLoader::FreeTextures()
 {
   // UnloadTexture apparently had issues with copies so pointer magic necessary
-  for (Texture2D *sprite : {&background, &player, &enemy})
+  for (Texture2D *sprite : {&background, &player, &enemy, &barrel, &kelp})
   {
     if (sprite->id != 0)
     {
