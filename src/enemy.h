@@ -5,7 +5,7 @@
 class Enemy
 {
 private:
-  const Texture2D texture;
+  const Texture2D *texture;
   Vector2 position;
   int heading;
 

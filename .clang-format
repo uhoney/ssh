@@ -1,2 +1,7 @@
 BasedOnStyle: LLVM
 BreakBeforeBraces: Allman
+
+BinPackArguments: false
+BinPackParameters: false
+AllowAllArgumentsOnNextLine: false
+AllowAllParametersOfDeclarationOnNextLine: false

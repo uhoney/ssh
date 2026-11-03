@@ -1,5 +1,5 @@
-// #include "enemy.h"
 #include "assetloader.h"
+#include "enemy.h"
 #include "player.h"
 #include "raylib.h"
 #include "world.h"
@@ -20,12 +20,12 @@ int main(void)
     return -1;
   }
 
-  //
   // Initialize world and game objects
   World world(assetloader.background, assetloader.kelp);
 
   Player player(assetloader.player);
-  // Enemy enemy;
+
+  Enemy enemy(assetloader.enemy);
 
   while (!WindowShouldClose())
   {
@@ -38,18 +38,17 @@ int main(void)
     BeginDrawing();
 
     ClearBackground(RAYWHITE);
-
     world.DrawBackground();
     player.Draw();
-    // enemy.Draw();
 
+    enemy.Draw();
     world.DrawForeground();
 
     // ----------------------------------------------------------------------------------
     EndDrawing();
   }
 
-  // FIXME: unload textures and other resources
+  // NOTE: unload textures and other resources
   assetloader.FreeTextures();
 
   CloseWindow();

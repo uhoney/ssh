@@ -2,36 +2,36 @@
 #include "raylib.h"
 
 World::World(const Texture2D &background, const Texture2D &kelp)
-    : background{&background}, kelp(&kelp) {};
+    : background{&background}, kelp(&kelp) {
+
+      };
 
 World::~World() {};
 
 void World::DrawBackground() const
 {
+  // Static background
   DrawTexture(*background, 0, 0, WHITE);
-  // TODO: add kelp here for testing
-  float kelp_scale = 0.1f;
-  DrawTexturePro(*kelp, {0, 0, (float)kelp->width, (float)kelp->height},
-                 {50, 530, kelp->width * kelp_scale, kelp->height * kelp_scale},
-                 {0, kelp->height * kelp_scale}, 0.0f, WHITE);
 
-  // Its not that bad..
-  // source rectangle (x,y,width,height) -> negative width = mirror horizontally
-  // destination rect (x,y,width,height)
-  // origin drawpoint (x,y) -> draw from bottom left
-  // rotation
-  DrawTexturePro(
-      *kelp, {0, 0, (float)kelp->width * -1, (float)kelp->height},
-      {87, 545, kelp->width * kelp_scale * 2, kelp->height * kelp_scale * 2},
-      {0, kelp->height * kelp_scale * 2}, 0.0f, WHITE);
+  // Background kelps
+  DrawKelp(50, 530, 0.1f, false);
+  DrawKelp(100, 530, 0.3f, true);
+  DrawKelp(492, 562, 0.5, false);
 }
 
-void World::DrawForeground() const
+void World::DrawForeground() const { DrawKelp(500, 570, 0.5, true); }
+
+void World::DrawKelp(float x, float y, float scale, bool mirror) const
 {
-  // TODO: Add more kelp to test foreground
-  float kelp_scale = 0.3f;
-  DrawTexturePro(
-      *kelp, {0, 0, (float)kelp->width, (float)kelp->height},
-      {500, 570, kelp->width * kelp_scale, kelp->height * kelp_scale},
-      {0, kelp->height * kelp_scale}, 0.0f, WHITE);
-}
+  float width = kelp->width * scale;
+  float height = kelp->height * scale;
+  // if negative, mirror sprite
+  float direction = mirror ? -(float)kelp->width : (float)kelp->width;
+
+  DrawTexturePro(*kelp,
+                 {0, 0, direction, (float)kelp->height},
+                 {x, y, width, height},
+                 {0, height},
+                 0.0f,
+                 WHITE);
+};
