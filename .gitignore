@@ -1,3 +1,7 @@
+# Aseprite sources
+*.ase
+*.aseprite
+
 # Compiled object files
 *.o
 *.obj

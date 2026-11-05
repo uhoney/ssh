@@ -8,11 +8,11 @@ AssetLoader::~AssetLoader() {};
 
 bool AssetLoader::LoadTextures()
 {
-  background = LoadTexture("res/background.png");
-  player = LoadTexture("res/destroyer.png");
-  enemy = LoadTexture("res/submarine.png");
+  // TODO: background = LoadTexture("res/background.png");
+  // TODO: player = LoadTexture("res/player.png");
+  enemy = LoadTexture("res/submarine_shaded.png");
   barrel = LoadTexture("res/barrel.png");
-  kelp = LoadTexture("res/kelp.png");
+  // TODO: kelp = LoadTexture("res/kelp.png");
 
   if (IsTextureValid(background) && IsTextureValid(player) &&
       IsTextureValid(enemy) && IsTextureValid(barrel) && IsTextureValid(kelp))

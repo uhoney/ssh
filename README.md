@@ -1,6 +1,6 @@
 # Stupid submarine hunt - ssh
 
-Experiments with raylib
+Experiments with raylib. Working on linux and windows.
 
 ## STATUS: Experiment in progress..
 

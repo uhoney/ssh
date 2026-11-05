@@ -12,12 +12,13 @@ int main(void)
   SetTargetFPS(30);
 
   // Load sprites and sounds, quit if something goes wrong
-  AssetLoader assets{};
-  if (!assets.LoadTextures())
-  {
-    CloseWindow();
-    return -1;
-  }
+  // FIXME: Textures missing. make the art
+  // AssetLoader assets{};
+  // if (!assets.LoadTextures())
+  // {
+  //   CloseWindow();
+  //   return -1;
+  // }
 
   Game game(assets);
 
