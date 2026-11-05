@@ -8,10 +8,11 @@ private:
   const Texture2D *background;
   const Texture2D *kelp;
 
-  void DrawKelp(float, float, float, bool) const;
+  /* Helper function for drawing kelps  */
+  void DrawKelp(float pos_x, float pos_y, float scale, bool mirror) const;
 
 public:
-  World(const Texture2D &, const Texture2D &);
+  World(const Texture2D &backgroud, const Texture2D &kelp);
   ~World();
 
   void DrawBackground() const;

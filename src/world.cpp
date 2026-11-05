@@ -2,9 +2,7 @@
 #include "raylib.h"
 
 World::World(const Texture2D &background, const Texture2D &kelp)
-    : background{&background}, kelp(&kelp) {
-
-      };
+    : background{&background}, kelp(&kelp) {};
 
 World::~World() {};
 
@@ -21,7 +19,7 @@ void World::DrawBackground() const
 
 void World::DrawForeground() const { DrawKelp(500, 570, 0.5, true); }
 
-void World::DrawKelp(float x, float y, float scale, bool mirror) const
+void World::DrawKelp(float pos_x, float pos_y, float scale, bool mirror) const
 {
   float width = kelp->width * scale;
   float height = kelp->height * scale;
@@ -30,7 +28,7 @@ void World::DrawKelp(float x, float y, float scale, bool mirror) const
 
   DrawTexturePro(*kelp,
                  {0, 0, direction, (float)kelp->height},
-                 {x, y, width, height},
+                 {pos_x, pos_y, width, height},
                  {0, height},
                  0.0f,
                  WHITE);
