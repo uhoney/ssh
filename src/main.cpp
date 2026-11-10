@@ -8,17 +8,16 @@ int main(void)
   const int screenHeight = 600;
   InitWindow(screenWidth, screenHeight, "Stupid submarine hunt");
   SetTraceLogLevel(LOG_DEBUG); // Raylib logs
-  SetExitKey(KEY_NULL);        // Disable default exit key (ESC)
+  // SetExitKey(KEY_NULL);        // Disable default exit key (ESC)
   SetTargetFPS(30);
 
   // Load sprites and sounds, quit if something goes wrong
-  // FIXME: Textures missing. make the art
-  // AssetLoader assets{};
-  // if (!assets.LoadTextures())
-  // {
-  //   CloseWindow();
-  //   return -1;
-  // }
+  AssetLoader assets{};
+  if (!assets.LoadTextures())
+  {
+    CloseWindow();
+    return -1;
+  }
 
   Game game(assets);
 
@@ -26,11 +25,7 @@ int main(void)
   {
     game.Update(GetFrameTime());
 
-    BeginDrawing();
-    ClearBackground(RAYWHITE);
     game.Draw();
-
-    EndDrawing();
   }
 
   assets.FreeTextures();

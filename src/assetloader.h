@@ -5,7 +5,8 @@
 class AssetLoader
 {
 public:
-  Texture2D background{};
+  Texture2D sky{};
+  Texture2D underwater{};
   Texture2D player{};
   Texture2D enemy{};
   Texture2D barrel{};

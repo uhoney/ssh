@@ -1,23 +1,26 @@
 #include "world.h"
 #include "raylib.h"
 
-World::World(const Texture2D &background, const Texture2D &kelp)
-    : background{&background}, kelp(&kelp) {};
+World::World(const Texture2D &sky,
+             const Texture2D &underwater,
+             const Texture2D &kelp)
+    : sky{&sky}, underwater{&underwater}, kelp(&kelp) {};
 
 World::~World() {};
 
+void World::DrawSky() const { DrawTexture(*sky, 0, 0, WHITE); };
+
 void World::DrawBackground() const
 {
-  // Static background
-  DrawTexture(*background, 0, 0, WHITE);
+  DrawTexture(*underwater, 0, 45, WHITE);
 
   // Background kelps
-  DrawKelp(50, 530, 0.1f, false);
-  DrawKelp(100, 530, 0.3f, true);
-  DrawKelp(492, 562, 0.5, false);
-}
+  DrawKelp(25, 280, 0.7f, false);
+  DrawKelp(60, 280, 0.5f, true);
+  DrawKelp(270, 280, 0.7f, false);
+};
 
-void World::DrawForeground() const { DrawKelp(500, 570, 0.5, true); }
+void World::DrawForeground() const { DrawKelp(280, 290, 1.0f, true); }
 
 void World::DrawKelp(float pos_x, float pos_y, float scale, bool mirror) const
 {
