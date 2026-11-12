@@ -5,10 +5,10 @@
 class Enemy
 {
 private:
-  const Texture2D *texture;
+  const Texture2D &texture;
   Vector2 position;
-  int heading{0};
-  float speed{0.0f};
+  int heading;
+  float speed;
 
 public:
   Enemy(const Texture2D &texture, Vector2 position, int heading, float speed);

@@ -4,7 +4,8 @@
 // initialize world, player, enemy directly
 Game::Game(AssetLoader &assets)
     : world(assets.sky, assets.underwater, assets.kelp), player(assets.player),
-      enemyspawner(assets.enemy), screenbuffer{LoadRenderTexture(300, 300)} {
+      enemyspawner(assets.enemy), screenbuffer{LoadRenderTexture(300, 300)},
+      enemy_texture(assets.enemy) {
         // NOTE: shader initializers
         //  watershader = LoadShader(nullptr, "shaders/water.fs");
         //  waterTimeLoc = GetShaderLocation(watershader, "time");
@@ -25,6 +26,7 @@ void Game::Update(float deltatime)
   //  waterTime += deltatime;
   //  SetShaderValue(watershader, waterTimeLoc, &waterTime,
   //  SHADER_UNIFORM_FLOAT);
+  enemyspawner.SpawnEnemies(enemy_texture);
 
   enemyspawner.UpdateEnemies(deltatime);
 

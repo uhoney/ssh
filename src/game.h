@@ -13,6 +13,7 @@ private:
   Player player;
   RenderTexture2D screenbuffer;
   EnemySpawner enemyspawner;
+  const Texture2D &enemy_texture;
 
   // NOTE: shader variables
   //  Shader watershader;

@@ -1,10 +1,11 @@
 #include "enemy.h"
+#include "raylib.h"
 
 Enemy::Enemy(const Texture2D &texture,
              Vector2 position,
              int heading,
              float speed)
-    : texture(&texture), position(position), heading(heading), speed(speed) {};
+    : texture(texture), position(position), heading(heading), speed(speed) {};
 
 Enemy::~Enemy() {};
 
@@ -22,5 +23,15 @@ void Enemy::Update(float deltatime)
 
 void Enemy::Draw() const
 {
-  DrawTexture(*texture, position.x, position.y, WHITE);
-}
+
+  // mirror if heading 1 (default texture left == 0)
+  float direction = heading == 0 ? (float)texture.width : -(float)texture.width;
+
+  DrawTexturePro(
+      texture,
+      {0, 0, direction, (float)texture.height},
+      {position.x, position.y, (float)texture.width, (float)texture.height},
+      {(float)texture.width / 2, (float)texture.height},
+      0.0f,
+      WHITE);
+};

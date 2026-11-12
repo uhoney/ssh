@@ -1,14 +1,12 @@
 #include "enemyspawner.h"
 #include "enemy.h"
+#include "random.h"
 #include "raylib.h"
-// #include <random>
 
-EnemySpawner::EnemySpawner(const Texture2D &texture)
+EnemySpawner::EnemySpawner(const Texture2D &texture) : enemy_texture(texture)
 {
-  // TODO: initialize random
+  // NOTE: Testing..
   enemies.reserve(5);
-
-  enemies.emplace_back(Enemy(texture, {200, 200}, 0, 50.0f));
 };
 
 EnemySpawner::~EnemySpawner() {}
@@ -37,11 +35,17 @@ void EnemySpawner::DrawEnemies() const
   }
 };
 
-void EnemySpawner::SpawnEnemies()
+void EnemySpawner::SpawnEnemies(const Texture2D &texture)
 {
-  if (sizeof(enemies) < MAX_ENEMIES)
+  // FIXME: nothing appearing..
+  // heading should define position.x
+  // maybe just for loops for generating head, pos, speed before emplace
+  while (enemies.size() < 5)
   {
-
-    // TODO: populate vector if roo
+    enemies.emplace_back(Enemy(
+        texture,
+        {50.0f, static_cast<float>(Random::IntRaffle(MIN_DEPTH, MAX_DEPTH))},
+        Random::IntRaffle(0, 1),
+        Random::FloatRaffle(MIN_SPEED, MAX_SPEED)));
   }
 };
