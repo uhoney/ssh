@@ -1,32 +1,36 @@
 #include "game.h"
-#include "enemy.h"
-#include "player.h"
-#include "raylib.h"
+#include "enemyspawner.h"
 
 // initialize world, player, enemy directly
 Game::Game(AssetLoader &assets)
     : world(assets.sky, assets.underwater, assets.kelp), player(assets.player),
-      enemy(assets.enemy), screenbuffer{LoadRenderTexture(300, 300)},
-      watershader(LoadShader(nullptr, "shaders/water.fs")),
-      waterTimeLoc(GetShaderLocation(watershader, "time"))
-{
-  SetTextureFilter(screenbuffer.texture, TEXTURE_FILTER_POINT);
-};
+      enemyspawner(assets.enemy), screenbuffer{LoadRenderTexture(300, 300)} {
+        // NOTE: shader initializers
+        //  watershader = LoadShader(nullptr, "shaders/water.fs");
+        //  waterTimeLoc = GetShaderLocation(watershader, "time");
+        //  SetTextureFilter(screenbuffer.texture, TEXTURE_FILTER_POINT);
+      };
 
-Game::~Game()
-{
-  if (IsShaderValid(watershader))
-  {
-    UnloadShader(watershader);
-  }
+Game::~Game() {
+  // NOTE: shader destructor
+  //  if (IsShaderValid(watershader))
+  //  {
+  //    UnloadShader(watershader);
+  //  }
 };
 
 void Game::Update(float deltatime)
 {
+  // NOTE: shader testing
+  //  waterTime += deltatime;
+  //  SetShaderValue(watershader, waterTimeLoc, &waterTime,
+  //  SHADER_UNIFORM_FLOAT);
 
-  waterTime += deltatime;
+  enemyspawner.UpdateEnemies(deltatime);
 
-  SetShaderValue(watershader, waterTimeLoc, &waterTime, SHADER_UNIFORM_FLOAT);
+  // TODO: If enemies -> update movement
+
+  // TODO: IF barrels -> update movement and check collision
 
   player.Update(deltatime);
 };
@@ -37,14 +41,20 @@ void Game::Draw()
   BeginTextureMode(screenbuffer);
   ClearBackground(WHITE);
 
-  BeginShaderMode(watershader);
-  world.DrawBackground();
-  enemy.Draw();
-  world.DrawForeground();
-  EndShaderMode();
+  // NOTE: shader draw
+  //  BeginShaderMode(watershader);
+  //  world.DrawBackground();
+  //  enemy.Draw();
+  //  world.DrawForeground();
+  //  EndShaderMode();
 
+  world.DrawBackground();
   world.DrawSky();
   player.Draw();
+  // TODO: enemies
+  enemyspawner.DrawEnemies();
+  world.DrawForeground();
+
   EndTextureMode();
 
   BeginDrawing();

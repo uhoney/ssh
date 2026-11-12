@@ -1,8 +1,7 @@
 #include "player.h"
 #include "raylib.h"
 
-Player::Player(const Texture2D &player)
-    : texture{&player}, position{150.0f, 45.0f} {};
+Player::Player(const Texture2D &player) : texture{&player} {};
 
 Player::~Player() {};
 

@@ -7,10 +7,11 @@ class Enemy
 private:
   const Texture2D *texture;
   Vector2 position;
-  int heading;
+  int heading{0};
+  float speed{0.0f};
 
 public:
-  Enemy(const Texture2D &);
+  Enemy(const Texture2D &texture, Vector2 position, int heading, float speed);
   ~Enemy();
 
   void Update(float);

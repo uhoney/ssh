@@ -6,7 +6,7 @@ class Player
 {
 private:
   const Texture2D *texture;
-  Vector2 position;
+  Vector2 position{150, 45};
 
 public:
   Player(const Texture2D &);
