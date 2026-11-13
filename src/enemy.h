@@ -5,7 +5,9 @@
 class Enemy
 {
 private:
-  const Texture2D &texture;
+  // NOTE: Can not be reference if game class destroys objects with
+  // vector.erase()
+  const Texture2D *texture;
   Vector2 position;
   int heading;
   float speed;
@@ -16,6 +18,9 @@ public:
 
   void Update(float);
   void Draw() const;
+
+  Vector2 GetPosition();
+  int GetHeading();
 };
 
 #endif

@@ -1,17 +1,18 @@
 #include "player.h"
 #include "raylib.h"
 
-Player::Player(const Texture2D &player) : texture{&player} {};
+Player::Player(const Texture2D &player_texture)
+    : player_texture(player_texture) {};
 
 Player::~Player() {};
 
 void Player::Update(float deltaTime)
 {
-  if (IsKeyDown(KEY_LEFT))
+  if (IsKeyDown(KEY_LEFT) && position.x >= 50)
   {
     position.x -= 50.0f * deltaTime;
   }
-  if (IsKeyDown(KEY_RIGHT))
+  if (IsKeyDown(KEY_RIGHT) && position.x <= 250)
   {
     position.x += 50.0f * deltaTime;
   }
@@ -19,12 +20,11 @@ void Player::Update(float deltaTime)
 
 void Player::Draw() const
 {
-  // DrawTexture(*texture, position.x, position.y, WHITE);
 
-  float width = texture->width;
-  float height = texture->height;
+  float width = player_texture.width;
+  float height = player_texture.height;
 
-  DrawTexturePro(*texture,
+  DrawTexturePro(player_texture,
                  {0, 0, width, height},
                  {position.x, position.y, width, height},
                  {(float)width / 2, height},

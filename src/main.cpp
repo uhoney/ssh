@@ -24,7 +24,6 @@ int main(void)
   while (!WindowShouldClose())
   {
     game.Update(GetFrameTime());
-
     game.Draw();
   }
 

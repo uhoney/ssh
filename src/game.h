@@ -5,6 +5,7 @@
 #include "player.h"
 #include "raylib.h"
 #include "world.h"
+#include <vector>
 
 class Game
 {
@@ -13,12 +14,16 @@ private:
   Player player;
   RenderTexture2D screenbuffer;
   EnemySpawner enemyspawner;
-  const Texture2D &enemy_texture;
+  std::vector<Enemy> enemies{};
+  int destroyed_enemies{0};
 
   // NOTE: shader variables
   //  Shader watershader;
   //  int waterTimeLoc;
   //  float waterTime{0.0f};
+
+  void UpdateEnemies(float deltatime);
+  void DrawEnemies();
 
 public:
   Game(AssetLoader &);
@@ -26,6 +31,8 @@ public:
 
   void Update(float deltatime);
   void Draw();
+  int GetNumberOfEnemies();
+  void DrawNumberOfEnemies();
 };
 
 #endif

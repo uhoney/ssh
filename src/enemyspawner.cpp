@@ -3,49 +3,33 @@
 #include "random.h"
 #include "raylib.h"
 
-EnemySpawner::EnemySpawner(const Texture2D &texture) : enemy_texture(texture)
-{
-  // NOTE: Testing..
-  enemies.reserve(5);
-};
+EnemySpawner::EnemySpawner(const Texture2D &texture)
+    : enemy_texture(texture) {
+
+      };
 
 EnemySpawner::~EnemySpawner() {}
 
-void EnemySpawner::UpdateEnemies(float deltatime)
+void EnemySpawner::SpawnEnemies(std::vector<Enemy> &enemies)
 {
-
-  if (!enemies.empty())
+  while (enemies.size() < MAX_ENEMIES)
   {
-    for (Enemy &enemy : enemies)
+    Vector2 temp{};
+    temp.y = Random::IntRaffle(MIN_DEPTH, MAX_DEPTH);
+    int heading = Random::IntRaffle(0, 1);
+    float speed = Random::FloatRaffle(MIN_SPEED, MAX_SPEED);
+
+    if (heading == 0)
     {
-      enemy.Update(deltatime);
+      temp.x = Random::IntRaffle(MIN_SPAWN_HEAD_LEFT, MAX_SPAWN_HEAD_LEFT);
     }
-  }
-};
-
-void EnemySpawner::DrawEnemies() const
-{
-
-  if (!enemies.empty())
-  {
-    for (const Enemy &enemy : enemies)
+    else
     {
-      enemy.Draw();
+      temp.x = Random::IntRaffle(MIN_SPAWN_HEAD_RIGHT, MAX_SPAWN_HEAD_RIGHT);
     }
-  }
-};
 
-void EnemySpawner::SpawnEnemies(const Texture2D &texture)
-{
-  // FIXME: nothing appearing..
-  // heading should define position.x
-  // maybe just for loops for generating head, pos, speed before emplace
-  while (enemies.size() < 5)
-  {
-    enemies.emplace_back(Enemy(
-        texture,
-        {50.0f, static_cast<float>(Random::IntRaffle(MIN_DEPTH, MAX_DEPTH))},
-        Random::IntRaffle(0, 1),
-        Random::FloatRaffle(MIN_SPEED, MAX_SPEED)));
+    // NOTE: emplace_back apparently already knows the type, so explicit
+    // Enemy(parameters) not needed
+    enemies.emplace_back(enemy_texture, temp, heading, speed);
   }
 };
