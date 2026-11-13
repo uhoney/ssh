@@ -23,6 +23,7 @@ private:
   //  float waterTime{0.0f};
 
   void UpdateEnemies(float deltatime);
+  void DestroyEnemies();
   void DrawEnemies();
 
 public:
@@ -33,6 +34,7 @@ public:
   void Draw();
   int GetNumberOfEnemies();
   void DrawNumberOfEnemies();
+  int GetDestroyedEnemies();
 };
 
 #endif

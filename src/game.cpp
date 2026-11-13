@@ -25,26 +25,30 @@ Game::~Game() {
 
 void Game::UpdateEnemies(float deltatime)
 {
-
   if (!enemies.empty())
   {
     for (Enemy &enemy : enemies)
     {
       enemy.Update(deltatime);
     }
+  }
+};
 
+void Game::DestroyEnemies()
+{
+  if (!enemies.empty())
+  {
+    // NOTE: there is no iterator increment in the for statement
     for (auto enemy = enemies.begin(); enemy != enemies.end();)
     {
-      if (enemy->GetHeading() == 0 && enemy->GetPosition().x <= -100)
+      if (enemy->GetDestroyStatus())
       {
         enemy = enemies.erase(enemy);
         destroyed_enemies++;
       }
-      else if (enemy->GetHeading() == 1 && enemy->GetPosition().x >= 400)
-      {
-        enemy = enemies.erase(enemy);
-        destroyed_enemies++;
-      }
+      // NOTE: erase returns next iterator automatically
+      //  if nothing gets deleted, iterator HAS to be incremented to next. else
+      //  forever loop
       else
       {
         enemy++;
@@ -55,7 +59,6 @@ void Game::UpdateEnemies(float deltatime)
 
 void Game::DrawEnemies()
 {
-
   if (!enemies.empty())
   {
     for (const Enemy &enemy : enemies)
@@ -73,15 +76,13 @@ void Game::Update(float deltatime)
   //  SHADER_UNIFORM_FLOAT);
 
   enemyspawner.SpawnEnemies(enemies);
-
   UpdateEnemies(deltatime);
-
+  DestroyEnemies();
   player.Update(deltatime);
 };
 
 void Game::Draw()
 {
-
   // NOTE: draw to 300x300 buffer in texturemode
   BeginTextureMode(screenbuffer);
   ClearBackground(WHITE);
@@ -99,7 +100,7 @@ void Game::Draw()
   DrawEnemies();
   world.DrawForeground();
 
-  DrawNumberOfEnemies();
+  DrawNumberOfEnemies(); // NOTE: debug
 
   EndTextureMode();
 
@@ -120,7 +121,6 @@ int Game::GetNumberOfEnemies() { return enemies.size(); };
 // NOTE: for debugging
 void Game::DrawNumberOfEnemies()
 {
-  // TODO: draw number of enemies
   DrawText(TextFormat("enemies: %d", GetNumberOfEnemies()), 6, 6, 14, BLACK);
   DrawText(TextFormat("destroyed: %d", destroyed_enemies), 6, 18, 14, BLACK);
 };

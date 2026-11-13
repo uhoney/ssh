@@ -19,6 +19,11 @@ void Enemy::Update(float deltatime)
   {
     position.x += speed * deltatime;
   }
+
+  if (OutOfScreen())
+  {
+    Destroy();
+  }
 };
 
 void Enemy::Draw() const
@@ -40,3 +45,13 @@ void Enemy::Draw() const
 Vector2 Enemy::GetPosition() { return position; };
 
 int Enemy::GetHeading() { return heading; }
+
+bool Enemy::OutOfScreen()
+{
+  return (heading == 0 && position.x <= MIN_OFFSCREEN) ||
+         (heading == 1 && position.x >= MAX_OFFSCREEN);
+}
+
+void Enemy::Destroy() { destroy = true; }
+
+bool Enemy::GetDestroyStatus() { return destroy; }
