@@ -8,8 +8,7 @@ private:
   static constexpr int MIN_OFFSCREEN = -100;
   static constexpr int MAX_OFFSCREEN = 400;
 
-  // NOTE: Can not be reference if game class destroys objects with
-  // vector.erase()
+  // NOTE: pointer for textures when vector move/erase, ref otherwise
   const Texture2D *texture;
   Vector2 position;
   int heading;

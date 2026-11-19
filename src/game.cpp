@@ -11,19 +11,9 @@ Game::Game(AssetLoader &assets)
 {
 
   enemies.reserve(5);
-  // NOTE: shader initializers
-  //  watershader = LoadShader(nullptr, "shaders/water.fs");
-  //  waterTimeLoc = GetShaderLocation(watershader, "time");
-  //  SetTextureFilter(screenbuffer.texture, TEXTURE_FILTER_POINT);
 };
 
-Game::~Game() {
-  // NOTE: shader destructor
-  //  if (IsShaderValid(watershader))
-  //  {
-  //    UnloadShader(watershader);
-  //  }
-};
+Game::~Game() {};
 
 void Game::UpdateEnemies(float deltatime)
 {
@@ -41,6 +31,9 @@ void Game::DestroyEnemies()
   if (!enemies.empty())
   {
     // NOTE: there is no iterator increment in the for statement
+    //  erase() returns next iterator automatically
+    //  if nothing gets deleted, iterator HAS to be incremented to next.
+    //  Else its a forever loop
     for (auto enemy = enemies.begin(); enemy != enemies.end();)
     {
       if (enemy->GetDestroyStatus())
@@ -48,9 +41,7 @@ void Game::DestroyEnemies()
         enemy = enemies.erase(enemy);
         destroyed_enemies++;
       }
-      // NOTE: erase returns next iterator automatically
-      //  if nothing gets deleted, iterator HAS to be incremented to next. else
-      //  forever loop
+
       else
       {
         enemy++;
@@ -72,11 +63,6 @@ void Game::DrawEnemies()
 
 void Game::Update(float deltatime)
 {
-  // NOTE: shader testing
-  //  waterTime += deltatime;
-  //  SetShaderValue(watershader, waterTimeLoc, &waterTime,
-  //  SHADER_UNIFORM_FLOAT);
-
   enemyspawner.SpawnEnemies(enemies);
   UpdateEnemies(deltatime);
   DestroyEnemies();
@@ -89,13 +75,6 @@ void Game::Draw()
   // NOTE: draw to 300x300 buffer in texturemode
   BeginTextureMode(screenbuffer);
   ClearBackground(WHITE);
-
-  // NOTE: shader draw
-  //  BeginShaderMode(watershader);
-  //  world.DrawBackground();
-  //  enemy.Draw();
-  //  world.DrawForeground();
-  //  EndShaderMode();
 
   world.DrawBackground();
   world.DrawSky();

@@ -9,6 +9,8 @@ class BarrelManager
 private:
   const Texture2D &texture;
   std::vector<Barrel> barrels{};
+  float barrel_drop_cooldown{0.0f};
+  const float BARREL_DROP_DELAY{1.0f};
 
 public:
   BarrelManager(const Texture2D &texture);
@@ -16,8 +18,7 @@ public:
 
   void Update(float deltatime);
   void DrawBarrels() const;
-  void TryDropBarrel(Vector2 &playerposition);
-  void DropBarrell();
+  void TryDropBarrel(Vector2 playerposition);
 };
 
 #endif

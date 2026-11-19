@@ -27,8 +27,6 @@ int main(void)
     game.Draw();
   }
 
-  assets.FreeTextures();
-
   CloseWindow();
 
   return 0;

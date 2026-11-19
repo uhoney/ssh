@@ -20,20 +20,27 @@ void Player::Update(float deltatime, BarrelManager &barrelmanager)
 
   if (IsKeyReleased(KEY_ONE))
   {
-    barrelmanager.TryDropBarrel(position);
+    barrelmanager.TryDropBarrel(
+        {position.x - (float)player_texture.width / 2, position.y});
+  }
+
+  if (IsKeyReleased(KEY_THREE))
+  {
+    barrelmanager.TryDropBarrel(
+        {position.x + (float)player_texture.width / 2, position.y});
   }
 };
 
 void Player::Draw() const
 {
-
-  float width = player_texture.width;
-  float height = player_texture.height;
-
-  DrawTexturePro(player_texture,
-                 {0, 0, width, height},
-                 {position.x, position.y, width, height},
-                 {(float)width / 2, height},
-                 0.0f,
-                 WHITE);
+  DrawTexturePro(
+      player_texture,
+      {0, 0, (float)player_texture.width, (float)player_texture.height},
+      {position.x,
+       position.y,
+       (float)player_texture.width,
+       (float)player_texture.height},
+      {(float)player_texture.width / 2, (float)player_texture.height},
+      0.0f,
+      WHITE);
 };

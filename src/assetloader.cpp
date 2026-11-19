@@ -1,10 +1,9 @@
 #include "assetloader.h"
 #include "raylib.h"
-#include <initializer_list>
 
-AssetLoader::AssetLoader() {};
+AssetLoader::AssetLoader() { textures.reserve(6); };
 
-AssetLoader::~AssetLoader() {};
+AssetLoader::~AssetLoader() { FreeTextures(); };
 
 bool AssetLoader::LoadTextures()
 {
@@ -15,30 +14,36 @@ bool AssetLoader::LoadTextures()
   barrel = LoadTexture("res/barrel.png");
   kelp = LoadTexture("res/kelp.png");
 
-  if (IsTextureValid(sky) && IsTextureValid(underwater) &&
-      IsTextureValid(player) && IsTextureValid(enemy) &&
-      IsTextureValid(barrel) && IsTextureValid(kelp))
+  textures.emplace_back(&sky);
+  textures.emplace_back(&underwater);
+  textures.emplace_back(&player);
+  textures.emplace_back(&enemy);
+  textures.emplace_back(&barrel);
+  textures.emplace_back(&kelp);
+
+  // NOTE: new texture validation
+  for (const Texture2D *texture : textures)
   {
-    return true;
+    if (!IsTextureValid(*texture))
+    {
+      TraceLog(LOG_DEBUG, "Failed to load textures!");
+      return false;
+    }
   }
 
-  else
-  {
-    TraceLog(LOG_ERROR, "Failed to load textures");
-    return false;
-  }
+  return true;
 };
 
+// NOTE: new texture unload
 void AssetLoader::FreeTextures()
 {
-  // UnloadTexture apparently had issues with copies so pointer magic necessary
-  for (Texture2D *sprite : {&sky, &underwater, &player, &enemy, &barrel, &kelp})
+  for (Texture2D *texture : textures)
   {
-    if (sprite->id != 0)
+    if (texture->id != 0)
     {
-      UnloadTexture(*sprite); // this is the struct, not pointer
-      *sprite = {};           // this is the struct, not pointer
+      UnloadTexture(*texture);
+      *texture = {};
       TraceLog(LOG_DEBUG, "Unloaded texture");
     }
   }
-}
+};

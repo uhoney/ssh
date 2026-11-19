@@ -19,11 +19,6 @@ private:
   int destroyed_enemies{0};
   BarrelManager barrelmanager;
 
-  // NOTE: shader variables
-  //  Shader watershader;
-  //  int waterTimeLoc;
-  //  float waterTime{0.0f};
-
   void UpdateEnemies(float deltatime);
   void DestroyEnemies();
   void DrawEnemies();

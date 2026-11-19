@@ -10,6 +10,11 @@ BarrelManager::~BarrelManager() {};
 
 void BarrelManager::Update(float deltatime)
 {
+  if (barrel_drop_cooldown > 0.0f)
+  {
+    barrel_drop_cooldown -= deltatime;
+  }
+
   if (!barrels.empty())
   {
     for (Barrel &barrel : barrels)
@@ -30,12 +35,11 @@ void BarrelManager::DrawBarrels() const
   }
 };
 
-void BarrelManager::TryDropBarrel(Vector2 &playerposition)
+void BarrelManager::TryDropBarrel(Vector2 playerposition)
 {
-  if (barrels.size() < 5)
+  if (barrels.size() < 5 && barrel_drop_cooldown <= 0.0f)
   {
     barrels.emplace_back(texture, playerposition);
+    barrel_drop_cooldown = BARREL_DROP_DELAY;
   }
 };
-
-void BarrelManager::DropBarrell() {};
