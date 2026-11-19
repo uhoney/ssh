@@ -1,5 +1,4 @@
 #include "enemy.h"
-#include "raylib.h"
 
 Enemy::Enemy(const Texture2D &texture,
              Vector2 position,
@@ -7,7 +6,7 @@ Enemy::Enemy(const Texture2D &texture,
              float speed)
     : texture(&texture), position(position), heading(heading), speed(speed) {};
 
-Enemy::~Enemy() { TraceLog(LOG_DEBUG, "sub destroyed.."); };
+Enemy::~Enemy() { TraceLog(LOG_DEBUG, "sub destroyed"); };
 
 void Enemy::Update(float deltatime)
 {

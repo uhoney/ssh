@@ -1,6 +1,7 @@
 #ifndef GAME_H
 #define GAME_H
 #include "assetloader.h"
+#include "barrelmanager.h"
 #include "enemyspawner.h"
 #include "player.h"
 #include "raylib.h"
@@ -16,6 +17,7 @@ private:
   EnemySpawner enemyspawner;
   std::vector<Enemy> enemies{};
   int destroyed_enemies{0};
+  BarrelManager barrelmanager;
 
   // NOTE: shader variables
   //  Shader watershader;
@@ -33,8 +35,8 @@ public:
   void Update(float deltatime);
   void Draw();
   int GetNumberOfEnemies();
-  void DrawNumberOfEnemies();
-  int GetDestroyedEnemies();
+  void DrawNumberOfEnemies(); // NOTE: debug
+  int GetDestroyedEnemies();  // NOTE: debug
 };
 
 #endif

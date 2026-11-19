@@ -1,5 +1,6 @@
 #ifndef PLAYER_H
 #define PLAYER_H
+#include "barrelmanager.h"
 #include "raylib.h"
 
 class Player
@@ -12,7 +13,7 @@ public:
   Player(const Texture2D &);
   ~Player();
 
-  void Update(float);
+  void Update(float deltatime, BarrelManager &barrelmanager);
   void Draw() const;
 };
 

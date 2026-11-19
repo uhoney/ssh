@@ -1,11 +1,13 @@
 #include "game.h"
+#include "barrelmanager.h"
 #include "enemyspawner.h"
 #include "raylib.h"
 
 // initialize world, player, enemy directly
 Game::Game(AssetLoader &assets)
     : world(assets.sky, assets.underwater, assets.kelp), player(assets.player),
-      enemyspawner(assets.enemy), screenbuffer{LoadRenderTexture(300, 300)}
+      enemyspawner(assets.enemy), screenbuffer{LoadRenderTexture(300, 300)},
+      barrelmanager(assets.barrel)
 {
 
   enemies.reserve(5);
@@ -78,7 +80,8 @@ void Game::Update(float deltatime)
   enemyspawner.SpawnEnemies(enemies);
   UpdateEnemies(deltatime);
   DestroyEnemies();
-  player.Update(deltatime);
+  player.Update(deltatime, barrelmanager);
+  barrelmanager.Update(deltatime);
 };
 
 void Game::Draw()
@@ -97,6 +100,7 @@ void Game::Draw()
   world.DrawBackground();
   world.DrawSky();
   player.Draw();
+  barrelmanager.DrawBarrels();
   DrawEnemies();
   world.DrawForeground();
 
