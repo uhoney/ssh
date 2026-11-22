@@ -1,73 +1,24 @@
 #include "game.h"
 #include "barrelmanager.h"
-#include "enemyspawner.h"
+#include "enemymanager.h"
 #include "raylib.h"
 
 // initialize world, player, enemy directly
 Game::Game(AssetLoader &assets)
     : world(assets.sky, assets.underwater, assets.kelp), player(assets.player),
-      enemyspawner(assets.enemy), screenbuffer{LoadRenderTexture(300, 300)},
-      barrelmanager(assets.barrel)
-{
-
-  enemies.reserve(5);
-};
+      enemymanager(assets.enemy), screenbuffer{LoadRenderTexture(300, 300)},
+      barrelmanager(assets.barrel) {};
 
 Game::~Game() {};
 
-void Game::UpdateEnemies(float deltatime)
-{
-  if (!enemies.empty())
-  {
-    for (Enemy &enemy : enemies)
-    {
-      enemy.Update(deltatime);
-    }
-  }
-};
-
-void Game::DestroyEnemies()
-{
-  if (!enemies.empty())
-  {
-    // NOTE: there is no iterator increment in the for statement
-    //  erase() returns next iterator automatically
-    //  if nothing gets deleted, iterator HAS to be incremented to next.
-    //  Else its a forever loop
-    for (auto enemy = enemies.begin(); enemy != enemies.end();)
-    {
-      if (enemy->GetDestroyStatus())
-      {
-        enemy = enemies.erase(enemy);
-        destroyed_enemies++;
-      }
-
-      else
-      {
-        enemy++;
-      }
-    }
-  }
-};
-
-void Game::DrawEnemies()
-{
-  if (!enemies.empty())
-  {
-    for (const Enemy &enemy : enemies)
-    {
-      enemy.Draw();
-    }
-  }
-};
-
 void Game::Update(float deltatime)
 {
-  enemyspawner.SpawnEnemies(enemies);
-  UpdateEnemies(deltatime);
-  DestroyEnemies();
   player.Update(deltatime, barrelmanager);
+  enemymanager.SpawnEnemies();
+  enemymanager.Update(deltatime);
   barrelmanager.Update(deltatime);
+
+  CheckCollisions(barrelmanager.GetBarrels(), enemymanager.GetEnemies());
 };
 
 void Game::Draw()
@@ -79,8 +30,8 @@ void Game::Draw()
   world.DrawBackground();
   world.DrawSky();
   player.Draw();
+  enemymanager.DrawEnemies();
   barrelmanager.DrawBarrels();
-  DrawEnemies();
   world.DrawForeground();
 
   DrawNumberOfEnemies(); // NOTE: debug
@@ -99,11 +50,42 @@ void Game::Draw()
   EndDrawing();
 };
 
-int Game::GetNumberOfEnemies() { return enemies.size(); };
-
 // NOTE: for debugging
 void Game::DrawNumberOfEnemies()
 {
-  DrawText(TextFormat("enemies: %d", GetNumberOfEnemies()), 6, 6, 14, BLACK);
-  DrawText(TextFormat("destroyed: %d", destroyed_enemies), 6, 18, 14, BLACK);
+  DrawText(TextFormat("enemies: %d", enemymanager.GetEnemies().size()),
+           6,
+           6,
+           14,
+           BLACK);
+  DrawText(TextFormat("destroyed: %d", enemymanager.GetDestroyedEnemies()),
+           6,
+           18,
+           14,
+           BLACK);
+};
+
+void Game::CheckCollisions(std::vector<Barrel> &barrels,
+                           std::vector<Enemy> &enemies)
+{
+
+  for (Barrel &barrel : barrels)
+  {
+    if (barrel.GetDestroyStatus())
+    {
+      continue;
+    }
+    for (Enemy &enemy : enemies)
+    {
+      if (CheckCollisionRecs(barrel.GetHitbox(), enemy.GetHitbox()))
+      {
+        TraceLog(LOG_DEBUG, "COLLISION!");
+        barrel.Destroy();
+        enemy.SetDestroy();
+        enemymanager.DestroyedEnemy();
+
+        break;
+      }
+    }
+  }
 };

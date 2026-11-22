@@ -1,10 +1,10 @@
-#ifndef ENEMYSPAWNER_H
-#define ENEMYSPAWNER_H
+#ifndef ENEMYMANAGER_H
+#define ENEMYMANAGER_H
 #include "enemy.h"
 #include "raylib.h"
 #include <vector>
 
-class EnemySpawner
+class EnemyManager
 {
 private:
   static constexpr int MAX_ENEMIES = 5;
@@ -18,12 +18,20 @@ private:
   static constexpr float MAX_SPEED{50.0f};
 
   const Texture2D &enemy_texture;
+  std::vector<Enemy> enemies{};
+  int destroyed_enemies{0};
 
 public:
-  EnemySpawner(const Texture2D &texture);
-  ~EnemySpawner();
+  EnemyManager(const Texture2D &texture);
+  ~EnemyManager();
 
-  void SpawnEnemies(std::vector<Enemy> &enemies);
+  void SpawnEnemies();
+  void Update(float deltatime);
+  void DrawEnemies();
+
+  std::vector<Enemy> &GetEnemies();
+  int GetDestroyedEnemies() const;
+  void DestroyedEnemy();
 };
 
 #endif

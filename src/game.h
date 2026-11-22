@@ -2,7 +2,7 @@
 #define GAME_H
 #include "assetloader.h"
 #include "barrelmanager.h"
-#include "enemyspawner.h"
+#include "enemymanager.h"
 #include "player.h"
 #include "raylib.h"
 #include "world.h"
@@ -14,14 +14,8 @@ private:
   World world;
   Player player;
   RenderTexture2D screenbuffer;
-  EnemySpawner enemyspawner;
-  std::vector<Enemy> enemies{};
-  int destroyed_enemies{0};
   BarrelManager barrelmanager;
-
-  void UpdateEnemies(float deltatime);
-  void DestroyEnemies();
-  void DrawEnemies();
+  EnemyManager enemymanager;
 
 public:
   Game(AssetLoader &);
@@ -29,9 +23,12 @@ public:
 
   void Update(float deltatime);
   void Draw();
-  int GetNumberOfEnemies();
+
   void DrawNumberOfEnemies(); // NOTE: debug
-  int GetDestroyedEnemies();  // NOTE: debug
+
+  // NOTE: testing hitboxes
+  void CheckCollisions(std::vector<Barrel> &barrels,
+                       std::vector<Enemy> &enemies);
 };
 
 #endif

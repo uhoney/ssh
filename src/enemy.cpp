@@ -1,4 +1,6 @@
 #include "enemy.h"
+#include "debug.h"
+#include "raylib.h"
 
 Enemy::Enemy(const Texture2D &texture,
              Vector2 position,
@@ -19,15 +21,14 @@ void Enemy::Update(float deltatime)
     position.x += speed * deltatime;
   }
 
-  if (OutOfScreen())
+  if (OutOfBounds())
   {
-    Destroy();
+    SetDestroy();
   }
 };
 
 void Enemy::Draw() const
 {
-
   // mirror if heading 1 (default texture left == 0)
   float direction =
       heading == 0 ? (float)texture->width : -(float)texture->width;
@@ -39,18 +40,32 @@ void Enemy::Draw() const
       {(float)texture->width / 2, (float)texture->height},
       0.0f,
       WHITE);
+
+  if (DEBUG_HITBOXES)
+  {
+    DrawRectangleLinesEx(GetHitbox(), 1, RED);
+  }
 };
 
 Vector2 Enemy::GetPosition() { return position; };
 
 int Enemy::GetHeading() { return heading; }
 
-bool Enemy::OutOfScreen()
+bool Enemy::OutOfBounds()
 {
   return (heading == 0 && position.x <= MIN_OFFSCREEN) ||
          (heading == 1 && position.x >= MAX_OFFSCREEN);
 }
 
-void Enemy::Destroy() { destroy = true; }
+void Enemy::SetDestroy() { destroy = true; }
 
-bool Enemy::GetDestroyStatus() { return destroy; }
+bool Enemy::GetDestroy() { return destroy; }
+
+Rectangle Enemy::GetHitbox() const
+{
+  // FIXME: testing
+  return {position.x - (float)texture->width / 2,
+          position.y - (float)texture->height + 7,
+          (float)texture->width,
+          (float)texture->height - 7};
+};

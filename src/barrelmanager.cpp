@@ -1,4 +1,5 @@
 #include "barrelmanager.h"
+#include "barrel.h"
 #include "raylib.h"
 
 BarrelManager::BarrelManager(const Texture2D &texture) : texture(texture)
@@ -13,6 +14,26 @@ void BarrelManager::Update(float deltatime)
   if (barrel_drop_cooldown > 0.0f)
   {
     barrel_drop_cooldown -= deltatime;
+  }
+
+  if (!barrels.empty())
+  {
+    // NOTE: there is no iterator increment in the for statement
+    //  erase() returns next iterator automatically
+    //  if nothing gets deleted, iterator HAS to be incremented to next.
+    //  Else its a forever loop
+    for (auto barrel = barrels.begin(); barrel != barrels.end();)
+    {
+      if (barrel->GetDestroyStatus())
+      {
+        barrel = barrels.erase(barrel);
+      }
+
+      else
+      {
+        barrel++;
+      }
+    }
   }
 
   if (!barrels.empty())
@@ -42,4 +63,10 @@ void BarrelManager::TryDropBarrel(Vector2 playerposition)
     barrels.emplace_back(texture, playerposition);
     barrel_drop_cooldown = BARREL_DROP_DELAY;
   }
+};
+
+std::vector<Barrel> &BarrelManager::GetBarrels() { return barrels; };
+
+void BarrelManager::Destroy() {
+
 };

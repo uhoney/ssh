@@ -24,10 +24,11 @@ public:
 
   Vector2 GetPosition();
   int GetHeading();
-  bool GetDestroyStatus();
 
-  bool OutOfScreen();
-  void Destroy();
+  bool OutOfBounds();
+  void SetDestroy();
+  bool GetDestroy();
+  Rectangle GetHitbox() const;
 };
 
 #endif
