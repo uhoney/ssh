@@ -21,7 +21,6 @@ public:
   void TryDropBarrel(Vector2 playerposition);
 
   std::vector<Barrel> &GetBarrels();
-  void Destroy();
 };
 
 #endif

@@ -16,6 +16,7 @@ private:
   RenderTexture2D screenbuffer;
   BarrelManager barrelmanager;
   EnemyManager enemymanager;
+  int destroyed_enemies{0};
 
 public:
   Game(AssetLoader &);
@@ -29,6 +30,7 @@ public:
   // NOTE: testing hitboxes
   void CheckCollisions(std::vector<Barrel> &barrels,
                        std::vector<Enemy> &enemies);
+  int GetDestroyedEnemies();
 };
 
 #endif

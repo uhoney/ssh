@@ -24,8 +24,12 @@ void BarrelManager::Update(float deltatime)
     //  Else its a forever loop
     for (auto barrel = barrels.begin(); barrel != barrels.end();)
     {
-      if (barrel->GetDestroyStatus())
+      barrel->Update(deltatime);
+
+      if (barrel->GetDestroy())
       {
+        // TODO: before barrel is deleted;
+        //  call to create explosion
         barrel = barrels.erase(barrel);
       }
 
@@ -33,14 +37,6 @@ void BarrelManager::Update(float deltatime)
       {
         barrel++;
       }
-    }
-  }
-
-  if (!barrels.empty())
-  {
-    for (Barrel &barrel : barrels)
-    {
-      barrel.Update(deltatime);
     }
   }
 };
@@ -66,7 +62,3 @@ void BarrelManager::TryDropBarrel(Vector2 playerposition)
 };
 
 std::vector<Barrel> &BarrelManager::GetBarrels() { return barrels; };
-
-void BarrelManager::Destroy() {
-
-};

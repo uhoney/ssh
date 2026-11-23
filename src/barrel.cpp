@@ -7,11 +7,24 @@ Barrel::Barrel(const Texture2D &texture, Vector2 position)
 
 Barrel::~Barrel() { TraceLog(LOG_DEBUG, "barrel destroyed"); };
 
-void Barrel::Update(float deltatime) { position.y += speed * deltatime; };
+void Barrel::Update(float deltatime)
+{
+  position.y += speed * deltatime;
+  if (OutOfBounds())
+  {
+    SetDestroy();
+  }
+};
 
 void Barrel::Draw() const
 {
-  DrawTexture(*texture, position.x, position.y, WHITE);
+  DrawTexturePro(
+      *texture,
+      {0, 0, (float)texture->width, (float)texture->height},
+      {position.x, position.y, (float)texture->width, (float)texture->height},
+      {(float)texture->width / 2, (float)texture->height},
+      0.0f,
+      WHITE);
 
   if (DEBUG_HITBOXES)
   {
@@ -21,12 +34,14 @@ void Barrel::Draw() const
 
 Rectangle Barrel::GetHitbox() const
 {
-  return {position.x,
-          position.y,
+  return {position.x - (float)texture->width / 2,
+          position.y - (float)texture->height,
           (float)texture->width,
           (float)texture->height};
 };
 
-void Barrel::Destroy() { destroy = true; }
+bool Barrel::OutOfBounds() { return (position.y > MAX_OFFSCREEN); };
 
-bool Barrel::GetDestroyStatus() { return destroy; }
+bool Barrel::GetDestroy() { return destroy; };
+
+void Barrel::SetDestroy() { destroy = true; }

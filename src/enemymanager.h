@@ -7,19 +7,18 @@
 class EnemyManager
 {
 private:
-  static constexpr int MAX_ENEMIES = 5;
+  static constexpr int MAX_ENEMIES = 1;
   static constexpr int MIN_SPAWN_HEAD_LEFT = 350;
   static constexpr int MAX_SPAWN_HEAD_LEFT = 500;
   static constexpr int MIN_SPAWN_HEAD_RIGHT = -200;
   static constexpr int MAX_SPAWN_HEAD_RIGHT = -50;
   static constexpr int MIN_DEPTH = 80;
   static constexpr int MAX_DEPTH = 290;
-  static constexpr float MIN_SPEED{25.0f};
-  static constexpr float MAX_SPEED{50.0f};
+  static constexpr float MIN_SPEED{5.0f};
+  static constexpr float MAX_SPEED{30.0f};
 
   const Texture2D &enemy_texture;
   std::vector<Enemy> enemies{};
-  int destroyed_enemies{0};
 
 public:
   EnemyManager(const Texture2D &texture);
@@ -30,8 +29,6 @@ public:
   void DrawEnemies();
 
   std::vector<Enemy> &GetEnemies();
-  int GetDestroyedEnemies() const;
-  void DestroyedEnemy();
 };
 
 #endif

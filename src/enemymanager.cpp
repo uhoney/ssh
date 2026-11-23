@@ -44,6 +44,7 @@ void EnemyManager::Update(float deltatime)
     for (auto enemy = enemies.begin(); enemy != enemies.end();)
     {
       enemy->Update(deltatime);
+
       if (enemy->GetDestroy())
       {
         enemy = enemies.erase(enemy);
@@ -68,7 +69,3 @@ void EnemyManager::DrawEnemies()
 };
 
 std::vector<Enemy> &EnemyManager::GetEnemies() { return enemies; };
-
-int EnemyManager::GetDestroyedEnemies() const { return destroyed_enemies; };
-
-void EnemyManager::DestroyedEnemy() { destroyed_enemies++; };

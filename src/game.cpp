@@ -58,7 +58,7 @@ void Game::DrawNumberOfEnemies()
            6,
            14,
            BLACK);
-  DrawText(TextFormat("destroyed: %d", enemymanager.GetDestroyedEnemies()),
+  DrawText(TextFormat("destroyed: %d", GetDestroyedEnemies()),
            6,
            18,
            14,
@@ -71,7 +71,7 @@ void Game::CheckCollisions(std::vector<Barrel> &barrels,
 
   for (Barrel &barrel : barrels)
   {
-    if (barrel.GetDestroyStatus())
+    if (barrel.GetDestroy())
     {
       continue;
     }
@@ -80,12 +80,14 @@ void Game::CheckCollisions(std::vector<Barrel> &barrels,
       if (CheckCollisionRecs(barrel.GetHitbox(), enemy.GetHitbox()))
       {
         TraceLog(LOG_DEBUG, "COLLISION!");
-        barrel.Destroy();
+        barrel.SetDestroy();
         enemy.SetDestroy();
-        enemymanager.DestroyedEnemy();
+        destroyed_enemies++;
 
         break;
       }
     }
   }
 };
+
+int Game::GetDestroyedEnemies() { return destroyed_enemies; };

@@ -63,7 +63,6 @@ bool Enemy::GetDestroy() { return destroy; }
 
 Rectangle Enemy::GetHitbox() const
 {
-  // FIXME: testing
   return {position.x - (float)texture->width / 2,
           position.y - (float)texture->height + 7,
           (float)texture->width,
