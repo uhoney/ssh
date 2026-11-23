@@ -1,0 +1,103 @@
+## 2026-11-23
+
+Apparently bots and agents read everything thats public. I just yanked the entire devlog history (filter-repo) and refitted it with redacted entries.
+
+## 2026-11-23
+
+Added BarrelManager.
+
+### FNT:
+
+- Detonation animation and collision checking, separate from barrelmanager/barrel
+
+## 2026-11-22
+
+Lots of refactor/rewrite. Hitboxes seem to be working. Collision detection now in game class. 
+
+### FNT:
+
+ - Clean up/rewrite function names to be more coherent.
+ - Bombs should have a timer (press and hold for depth timer), small ui progressbar for visual cue
+
+## 2026-11-19
+
+Added Barrels.
+
+### FNT:
+
+- Start thinking and implementing the collision detection
+- Do objects need empty rects as hitboxes?
+
+## 2026-11-13
+
+Refactoring and placing funcions. Naive implementation of features leads to refactoring because next implementations brake previous ones.
+Troubles with pointer vs ref texture deletion from GPU and/or iterated vector.
+
+### FNT:
+
+- Start thinking and implementing the bombs
+- Start thinking and implementing the collision detection
+
+## 2026-11-12
+
+Added Enemyspawner
+
+### FNT:
+
+- Fix remaining classes to use references for textures
+- Fix spawner (position x according to heading, so they dont spawn out of nowhere)
+- Adjust enemy speeds
+- Delete enemy when out of sight
+
+## 2026-11-10
+
+Now 300x300 canvas upscaling to 600x600.
+
+### FNT:
+
+- Just use static background and props for now
+- Start thinking how to implement dropping barrels from ship
+- Start thinking how to implement the enemy spawn
+- Start thinking how to implement collision for barrel-enemy
+- Maybe move all resource cleaning to destructors
+
+## 2026-11-5
+
+Stopped to think about scope. The whole point is to learn. The end goal still is to NOT make a polished published game.
+Got Aseprite compiled for pixel art.  __MAYBE__ change 600x600 to smaller and then upscale it.
+
+### FNT:
+
+- Don't add anything before deciding if handdrawn or pixel art style
+- Don't rewrite anything before having a clear scope (Keep it simple stupid)
+- Don't even think about collision systems before above are clear
+
+## 2026-11-3
+
+Drawing tests. Unsure of pointer/ref usage.
+
+### FNT:
+
+- Consider making the game class. bombs ('projectiles') are apparently easier to manage that way. Pass in deltatime to game class and call class specific draws there.
+- Consider keeping things as they are (multiple small classes) to keep logic somewhat separate
+- Figure out how to create limited multiple enemies and 'random' headings with random depths.
+
+## 2026-11-2
+
+Resize pngs. New load/unloading with GPU.
+
+### For next time:
+
+- Double check if old implementation was removed/revised correctly.
+- controller for enemy spawn
+- enemy texture and random heading (left/right) and movement
+
+## 2026-11-1
+
+Experiments with raylib. There is no goal making it polished. Goal is just learning. Build works. Drew sprites, looks awful, don't care.
+
+Goals:
+* learn gameloop
+* make things move and collide
+* separate logic
+* finish it
