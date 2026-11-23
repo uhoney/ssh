@@ -1,0 +1,26 @@
+#ifndef EXPLOSION_H
+#define EXPLOSION_H
+#include "raylib.h"
+
+class Explosion
+{
+private:
+  Vector2 position;
+  float radius{0.0f};
+  float time_elapsed{0.0f};
+  float max_radius{50.0f};
+  float total_duration{2.0f};
+  bool destroy{false};
+
+public:
+  Explosion();
+  ~Explosion();
+
+  void Update(float deltatime);
+  void Draw();
+
+  void SetDestroy();
+  bool GetDestroy();
+};
+
+#endif
