@@ -9,7 +9,7 @@ private:
   float radius{0.0f};
   float time_elapsed{0.0f};
   float max_radius{50.0f};
-  float total_duration{2.0f};
+  float total_duration{0.5f};
   bool destroy{false};
 
 public:

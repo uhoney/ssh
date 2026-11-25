@@ -42,7 +42,7 @@ Rectangle Barrel::GetHitbox() const
 
 bool Barrel::OutOfBounds() { return (position.y > MAX_OFFSCREEN); };
 
-bool Barrel::GetDestroy() { return destroy; };
+bool Barrel::GetDestroy() const { return destroy; };
 
 void Barrel::SetDestroy() { destroy = true; };
 

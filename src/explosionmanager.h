@@ -12,10 +12,15 @@ private:
 
 public:
   ExplosionManager();
+
+  // NOTE: Prevent accindental copies. Like passing as value into function
+  ExplosionManager(const ExplosionManager &) = delete;
+  // NOTE: Prevent copy onto existing object
+  ExplosionManager &operator=(const ExplosionManager &) = delete;
   ~ExplosionManager();
 
   void Update(float deltatime);
-  void Draw();
+  void DrawExplosions();
 
   void AddExplosion(Vector2 position);
   std::vector<Explosion> &GetExplosions();

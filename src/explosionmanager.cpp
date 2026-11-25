@@ -24,7 +24,7 @@ void ExplosionManager::Update(float deltatime)
   }
 };
 
-void ExplosionManager::Draw()
+void ExplosionManager::DrawExplosions()
 {
   if (!explosions.empty())
   {

@@ -17,8 +17,7 @@ void Explosion::Update(float deltatime)
 
   radius = max_radius * t_curve;
 
-  // FIXME if duration achieved -> destroy
-  if (time_elapsed >= 2.0f)
+  if (time_elapsed >= total_duration)
   {
     SetDestroy();
   }
@@ -27,7 +26,7 @@ void Explosion::Update(float deltatime)
 void Explosion::Draw()
 {
   // FIXME: Temp testing..
-  DrawCircle(position.x, position.y, radius, WHITE);
+  DrawCircleGradient(position, radius, RED, BLANK);
 };
 
 void Explosion::SetDestroy() { destroy = true; };

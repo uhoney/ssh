@@ -5,7 +5,7 @@
 class Barrel
 {
 private:
-  static constexpr int MAX_OFFSCREEN = 100;
+  static constexpr int MAX_OFFSCREEN = 280;
   const Texture2D *texture;
   Vector2 position;
   float speed{15.0f};
@@ -20,7 +20,7 @@ public:
   Rectangle GetHitbox() const;
   bool OutOfBounds();
   void SetDestroy();
-  bool GetDestroy();
+  bool GetDestroy() const;
   Vector2 GetPosition();
 };
 #endif

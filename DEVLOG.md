@@ -1,3 +1,13 @@
+## 2026-11-25
+
+Added explosionmanager. Seems to be working.
+
+### FNT:
+
+- Remove collision with bomb/enemy and change to explosion_radius/enemy
+- Add a timer to bombs (i.e. quick press ~ minimal depth, 2sec press ~ max depth)
+
+
 ## 2026-11-23
 
 Apparently bots and agents read everything thats public. I just yanked the entire devlog history (filter-repo) and refitted it with redacted entries.

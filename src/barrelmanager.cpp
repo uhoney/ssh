@@ -1,6 +1,5 @@
 #include "barrelmanager.h"
 #include "barrel.h"
-#include "explosion.h"
 #include "explosionmanager.h"
 #include "raylib.h"
 
@@ -13,36 +12,9 @@ BarrelManager::~BarrelManager() {};
 
 void BarrelManager::Update(float deltatime, ExplosionManager &explosionmanager)
 {
-  if (barrel_drop_cooldown > 0.0f)
-  {
-    barrel_drop_cooldown -= deltatime;
-  }
-
-  if (!barrels.empty())
-  {
-    // NOTE: there is no iterator increment in the for statement
-    //  erase() returns next iterator automatically
-    //  if nothing gets deleted, iterator HAS to be incremented to next.
-    //  Else its a forever loop
-    for (auto barrel = barrels.begin(); barrel != barrels.end();)
-    {
-      barrel->Update(deltatime);
-
-      if (barrel->GetDestroy())
-      {
-        // TODO: before barrel is deleted;
-        //  call to create explosion
-        explosionmanager.AddExplosion(barrel->GetPosition());
-
-        barrel = barrels.erase(barrel);
-      }
-
-      else
-      {
-        barrel++;
-      }
-    }
-  }
+  UpdateCooldown(deltatime);
+  UpdateBarrels(deltatime);
+  HandleBarrelStatus(deltatime, explosionmanager);
 };
 
 void BarrelManager::DrawBarrels() const
@@ -66,3 +38,34 @@ void BarrelManager::TryDropBarrel(Vector2 playerposition)
 };
 
 std::vector<Barrel> &BarrelManager::GetBarrels() { return barrels; };
+
+void BarrelManager::UpdateCooldown(float deltatime)
+{
+  if (barrel_drop_cooldown > 0.0f)
+  {
+    barrel_drop_cooldown -= deltatime;
+  }
+};
+
+void BarrelManager::UpdateBarrels(float deltatime)
+{
+  for (auto &barrel : barrels)
+  {
+    barrel.Update(deltatime);
+  }
+};
+
+void BarrelManager::HandleBarrelStatus(float deltatime,
+                                       ExplosionManager &explosionmanager)
+{
+  for (Barrel &barrel : barrels)
+  {
+    if (barrel.GetDestroy())
+    {
+      explosionmanager.AddExplosion(barrel.GetPosition());
+    }
+  }
+
+  std::erase_if(barrels,
+                [](const Barrel &barrel) { return barrel.GetDestroy(); });
+};

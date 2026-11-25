@@ -7,7 +7,7 @@
 class EnemyManager
 {
 private:
-  static constexpr int MAX_ENEMIES = 1;
+  static constexpr int MAX_ENEMIES = 5;
   static constexpr int MIN_SPAWN_HEAD_LEFT = 350;
   static constexpr int MAX_SPAWN_HEAD_LEFT = 500;
   static constexpr int MIN_SPAWN_HEAD_RIGHT = -200;

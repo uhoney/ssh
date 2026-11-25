@@ -3,6 +3,7 @@
 #include "assetloader.h"
 #include "barrelmanager.h"
 #include "enemymanager.h"
+#include "explosionmanager.h"
 #include "player.h"
 #include "raylib.h"
 #include "world.h"

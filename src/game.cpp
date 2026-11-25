@@ -32,7 +32,7 @@ void Game::Draw()
   player.Draw();
   enemymanager.DrawEnemies();
   barrelmanager.DrawBarrels();
-  explosionmanager.Draw();
+  explosionmanager.DrawExplosions();
   world.DrawForeground();
 
   DrawNumberOfEnemies(); // NOTE: debug
