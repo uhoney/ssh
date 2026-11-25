@@ -1,5 +1,7 @@
 #include "barrelmanager.h"
 #include "barrel.h"
+#include "explosion.h"
+#include "explosionmanager.h"
 #include "raylib.h"
 
 BarrelManager::BarrelManager(const Texture2D &texture) : texture(texture)
@@ -9,7 +11,7 @@ BarrelManager::BarrelManager(const Texture2D &texture) : texture(texture)
 
 BarrelManager::~BarrelManager() {};
 
-void BarrelManager::Update(float deltatime)
+void BarrelManager::Update(float deltatime, ExplosionManager &explosionmanager)
 {
   if (barrel_drop_cooldown > 0.0f)
   {
@@ -30,6 +32,8 @@ void BarrelManager::Update(float deltatime)
       {
         // TODO: before barrel is deleted;
         //  call to create explosion
+        explosionmanager.AddExplosion(barrel->GetPosition());
+
         barrel = barrels.erase(barrel);
       }
 

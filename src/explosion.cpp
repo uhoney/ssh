@@ -2,7 +2,7 @@
 #include "algorithm"
 #include "raylib.h"
 
-Explosion::Explosion() {};
+Explosion::Explosion(Vector2 position) : position(position) {};
 
 Explosion::~Explosion() {};
 

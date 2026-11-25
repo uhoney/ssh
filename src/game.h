@@ -3,7 +3,6 @@
 #include "assetloader.h"
 #include "barrelmanager.h"
 #include "enemymanager.h"
-#include "explosion.h"
 #include "player.h"
 #include "raylib.h"
 #include "world.h"
@@ -17,7 +16,7 @@ private:
   RenderTexture2D screenbuffer;
   BarrelManager barrelmanager;
   EnemyManager enemymanager;
-  // TODO: explosionmanager
+  ExplosionManager explosionmanager{};
   int destroyed_enemies{0};
 
 public:

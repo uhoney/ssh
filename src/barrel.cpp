@@ -44,4 +44,6 @@ bool Barrel::OutOfBounds() { return (position.y > MAX_OFFSCREEN); };
 
 bool Barrel::GetDestroy() { return destroy; };
 
-void Barrel::SetDestroy() { destroy = true; }
+void Barrel::SetDestroy() { destroy = true; };
+
+Vector2 Barrel::GetPosition() { return position; };

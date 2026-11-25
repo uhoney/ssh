@@ -13,7 +13,7 @@ private:
   bool destroy{false};
 
 public:
-  Explosion();
+  Explosion(Vector2 position);
   ~Explosion();
 
   void Update(float deltatime);

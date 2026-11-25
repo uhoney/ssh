@@ -16,8 +16,8 @@ void Game::Update(float deltatime)
   player.Update(deltatime, barrelmanager);
   enemymanager.SpawnEnemies();
   enemymanager.Update(deltatime);
-  barrelmanager.Update(deltatime);
-
+  barrelmanager.Update(deltatime, explosionmanager);
+  explosionmanager.Update(deltatime);
   CheckCollisions(barrelmanager.GetBarrels(), enemymanager.GetEnemies());
 };
 
@@ -32,6 +32,7 @@ void Game::Draw()
   player.Draw();
   enemymanager.DrawEnemies();
   barrelmanager.DrawBarrels();
+  explosionmanager.Draw();
   world.DrawForeground();
 
   DrawNumberOfEnemies(); // NOTE: debug

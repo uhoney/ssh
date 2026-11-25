@@ -1,6 +1,8 @@
 #ifndef BARRELMANAGER_H
 #define BARRELMANAGER_H
 #include "barrel.h"
+#include "explosion.h"
+#include "explosionmanager.h"
 #include "raylib.h"
 #include <vector>
 
@@ -16,7 +18,7 @@ public:
   BarrelManager(const Texture2D &texture);
   ~BarrelManager();
 
-  void Update(float deltatime);
+  void Update(float deltatime, ExplosionManager &explosionmanager);
   void DrawBarrels() const;
   void TryDropBarrel(Vector2 playerposition);
 

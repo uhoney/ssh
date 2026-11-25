@@ -21,5 +21,6 @@ public:
   bool OutOfBounds();
   void SetDestroy();
   bool GetDestroy();
+  Vector2 GetPosition();
 };
 #endif
