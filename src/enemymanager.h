@@ -20,6 +20,9 @@ private:
   const Texture2D &enemy_texture;
   std::vector<Enemy> enemies{};
 
+  void UpdateEnemies(float deltatime);
+  void RemoveEnemies();
+
 public:
   EnemyManager(const Texture2D &texture);
   ~EnemyManager();

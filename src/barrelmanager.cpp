@@ -1,6 +1,5 @@
 #include "barrelmanager.h"
 #include "barrel.h"
-#include "explosionmanager.h"
 #include "raylib.h"
 
 BarrelManager::BarrelManager(const Texture2D &texture) : texture(texture)
@@ -10,11 +9,11 @@ BarrelManager::BarrelManager(const Texture2D &texture) : texture(texture)
 
 BarrelManager::~BarrelManager() {};
 
-void BarrelManager::Update(float deltatime, ExplosionManager &explosionmanager)
+void BarrelManager::Update(float deltatime)
 {
   UpdateCooldown(deltatime);
   UpdateBarrels(deltatime);
-  HandleBarrelStatus(deltatime, explosionmanager);
+  HandleBarrelStatus();
 };
 
 void BarrelManager::DrawBarrels() const
@@ -55,17 +54,10 @@ void BarrelManager::UpdateBarrels(float deltatime)
   }
 };
 
-void BarrelManager::HandleBarrelStatus(float deltatime,
-                                       ExplosionManager &explosionmanager)
+void BarrelManager::HandleBarrelStatus()
 {
-  for (Barrel &barrel : barrels)
-  {
-    if (barrel.GetDestroy())
-    {
-      explosionmanager.AddExplosion(barrel.GetPosition());
-    }
-  }
-
+  // NOTE: Apparently common removal tactic.
+  //  erase_if(container, [] (type) {conditon;})
   std::erase_if(barrels,
                 [](const Barrel &barrel) { return barrel.GetDestroy(); });
 };

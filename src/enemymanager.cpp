@@ -36,25 +36,8 @@ void EnemyManager::SpawnEnemies()
 
 void EnemyManager::Update(float deltatime)
 {
-  if (!enemies.empty())
-  {
-    // NOTE: There is no increment in for loop. vector.erase() returns next
-    // iterator
-    //  if nothing is removed, iterator has to be incremented manually
-    for (auto enemy = enemies.begin(); enemy != enemies.end();)
-    {
-      enemy->Update(deltatime);
-
-      if (enemy->GetDestroy())
-      {
-        enemy = enemies.erase(enemy);
-      }
-      else
-      {
-        enemy++;
-      }
-    }
-  }
+  UpdateEnemies(deltatime);
+  RemoveEnemies();
 };
 
 void EnemyManager::DrawEnemies()
@@ -69,3 +52,16 @@ void EnemyManager::DrawEnemies()
 };
 
 std::vector<Enemy> &EnemyManager::GetEnemies() { return enemies; };
+
+void EnemyManager::UpdateEnemies(float deltatime)
+{
+  for (auto &enemy : enemies)
+  {
+    enemy.Update(deltatime);
+  }
+};
+
+void EnemyManager::RemoveEnemies()
+{
+  std::erase_if(enemies, [](const Enemy &enemy) { return enemy.GetDestroy(); });
+};

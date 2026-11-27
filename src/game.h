@@ -30,7 +30,7 @@ public:
   void DrawNumberOfEnemies(); // NOTE: debug
 
   // NOTE: testing hitboxes
-  void CheckCollisions(std::vector<Barrel> &barrels,
+  void CheckCollisions(std::vector<Explosion> &explosions,
                        std::vector<Enemy> &enemies);
   int GetDestroyedEnemies();
 };

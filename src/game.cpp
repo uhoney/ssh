@@ -16,9 +16,9 @@ void Game::Update(float deltatime)
   player.Update(deltatime, barrelmanager);
   enemymanager.SpawnEnemies();
   enemymanager.Update(deltatime);
-  barrelmanager.Update(deltatime, explosionmanager);
+  barrelmanager.Update(deltatime);
   explosionmanager.Update(deltatime);
-  CheckCollisions(barrelmanager.GetBarrels(), enemymanager.GetEnemies());
+  CheckCollisions(explosionmanager.GetExplosions(), enemymanager.GetEnemies());
 };
 
 void Game::Draw()
@@ -66,29 +66,42 @@ void Game::DrawNumberOfEnemies()
            BLACK);
 };
 
-void Game::CheckCollisions(std::vector<Barrel> &barrels,
+void Game::CheckCollisions(std::vector<Explosion> &explosions,
                            std::vector<Enemy> &enemies)
 {
 
-  for (Barrel &barrel : barrels)
+  for (Explosion &explosion : explosions)
   {
-    if (barrel.GetDestroy())
-    {
-      continue;
-    }
     for (Enemy &enemy : enemies)
     {
-      if (CheckCollisionRecs(barrel.GetHitbox(), enemy.GetHitbox()))
-      {
-        TraceLog(LOG_DEBUG, "COLLISION!");
-        barrel.SetDestroy();
-        enemy.SetDestroy();
-        destroyed_enemies++;
-
-        break;
-      }
+      // DEBUG: Its probably not going to work like this..
+      //  Theres hardly any simultaneous explosions, unless timed perfectly
+      //  bomb drop cooldown and depth timer make it possible but unlikely
+      //  Also this way bombs can just slide through enemies if depth timer
+      //  maxed CheckCollisionCircleRec(explosion.GetPosition(),
+      //                          explosion.GetRadius(),
+      //                          enemy.GetHitbox());
     }
   }
+  // for (Barrel &barrel : barrels)
+  // {
+  //   if (barrel.GetDestroy())
+  //   {
+  //     continue;
+  //   }
+  //   for (Enemy &enemy : enemies)
+  //   {
+  //     if (CheckCollisionRecs(barrel.GetHitbox(), enemy.GetHitbox()))
+  //     {
+  //       TraceLog(LOG_DEBUG, "COLLISION!");
+  //       barrel.SetDestroy();
+  //       enemy.SetDestroy();
+  //       destroyed_enemies++;
+
+  //       break;
+  //     }
+  //   }
+  // }
 };
 
 int Game::GetDestroyedEnemies() { return destroyed_enemies; };

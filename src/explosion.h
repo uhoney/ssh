@@ -9,7 +9,7 @@ private:
   float radius{0.0f};
   float time_elapsed{0.0f};
   float max_radius{50.0f};
-  float total_duration{0.5f};
+  float total_duration{0.3f};
   bool destroy{false};
 
 public:
@@ -20,7 +20,10 @@ public:
   void Draw();
 
   void SetDestroy();
-  bool GetDestroy();
+  bool GetDestroy() const;
+
+  Vector2 GetPosition() const;
+  float GetRadius() const;
 };
 
 #endif

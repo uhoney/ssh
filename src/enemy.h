@@ -27,7 +27,7 @@ public:
 
   bool OutOfBounds();
   void SetDestroy();
-  bool GetDestroy();
+  bool GetDestroy() const;
   Rectangle GetHitbox() const;
 };
 

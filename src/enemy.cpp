@@ -59,7 +59,7 @@ bool Enemy::OutOfBounds()
 
 void Enemy::SetDestroy() { destroy = true; }
 
-bool Enemy::GetDestroy() { return destroy; }
+bool Enemy::GetDestroy() const { return destroy; }
 
 Rectangle Enemy::GetHitbox() const
 {
