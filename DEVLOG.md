@@ -1,3 +1,18 @@
+## 2026-12-5
+
+Been busy. Revert back with one commit to show working version that can use in main. Also put repo public so everyone can judge.
+
+<<<<<<< HEAD
+=======
+## 2026-11-28
+
+Trying to decide if use the simple hitbox collision or depth timer on bombs. If timer not up, bombs can just glide through enemies. Some small refactor on code, easier to read. Divided long functions to smaller private ones on classes.
+
+### FNT:
+
+- Figure out if you want to use depth timer or just simple hitbox collisions
+
+>>>>>>> 11e7e99 (working build)
 ## 2026-11-25
 
 Added explosionmanager. Seems to be working.
@@ -6,7 +21,6 @@ Added explosionmanager. Seems to be working.
 
 - Remove collision with bomb/enemy and change to explosion_radius/enemy
 - Add a timer to bombs (i.e. quick press ~ minimal depth, 2sec press ~ max depth)
-
 
 ## 2026-11-23
 

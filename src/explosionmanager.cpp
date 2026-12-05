@@ -6,22 +6,8 @@ ExplosionManager::~ExplosionManager() {};
 
 void ExplosionManager::Update(float deltatime)
 {
-  if (!explosions.empty())
-  {
-    for (auto explosion = explosions.begin(); explosion != explosions.end();)
-    {
-      explosion->Update(deltatime);
-
-      if (explosion->GetDestroy())
-      {
-        explosion = explosions.erase(explosion);
-      }
-      else
-      {
-        explosion++;
-      }
-    }
-  }
+  UpdateExplosions(deltatime);
+  RemoveExplosions();
 };
 
 void ExplosionManager::DrawExplosions()
@@ -43,4 +29,20 @@ std::vector<Explosion> &ExplosionManager::GetExplosions()
 void ExplosionManager::AddExplosion(Vector2 position)
 {
   explosions.emplace_back(position);
+};
+
+void ExplosionManager::UpdateExplosions(float deltatime)
+{
+
+  for (auto &explosion : explosions)
+  {
+    explosion.Update(deltatime);
+  }
+};
+
+void ExplosionManager::RemoveExplosions()
+{
+  std::erase_if(explosions,
+                [](const Explosion &explosion)
+                { return explosion.GetDestroy(); });
 };

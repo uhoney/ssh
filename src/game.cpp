@@ -13,12 +13,10 @@ Game::~Game() {};
 
 void Game::Update(float deltatime)
 {
-  player.Update(deltatime, barrelmanager);
-  enemymanager.SpawnEnemies();
-  enemymanager.Update(deltatime);
-  barrelmanager.Update(deltatime, explosionmanager);
-  explosionmanager.Update(deltatime);
-  CheckCollisions(barrelmanager.GetBarrels(), enemymanager.GetEnemies());
+  UpdatePlayer(deltatime);
+  UpdateManagers(deltatime);
+
+  CheckCollisions(explosionmanager.GetExplosions(), enemymanager.GetEnemies());
 };
 
 void Game::Draw()
@@ -66,29 +64,53 @@ void Game::DrawNumberOfEnemies()
            BLACK);
 };
 
-void Game::CheckCollisions(std::vector<Barrel> &barrels,
+void Game::CheckCollisions(std::vector<Explosion> &explosions,
                            std::vector<Enemy> &enemies)
 {
-
-  for (Barrel &barrel : barrels)
+  for (Explosion &explosion : explosions)
   {
-    if (barrel.GetDestroy())
-    {
-      continue;
-    }
     for (Enemy &enemy : enemies)
     {
-      if (CheckCollisionRecs(barrel.GetHitbox(), enemy.GetHitbox()))
+      if (CheckCollisionCircleRec(explosion.GetPosition(),
+                                  explosion.GetRadius(),
+                                  enemy.GetHitbox()))
       {
-        TraceLog(LOG_DEBUG, "COLLISION!");
-        barrel.SetDestroy();
         enemy.SetDestroy();
         destroyed_enemies++;
-
-        break;
       }
     }
   }
 };
 
 int Game::GetDestroyedEnemies() { return destroyed_enemies; };
+
+void Game::UpdatePlayer(float deltatime)
+{
+  player.Update(deltatime);
+
+  if (player.CanDropBarrel())
+  {
+    barrelmanager.AddBarrel(player.GetBarrelDropPosition(),
+                            player.GetDepthTimer());
+    player.ResetDropBarrels();
+  }
+};
+
+void Game::UpdateManagers(float deltatime)
+{
+  enemymanager.SpawnEnemies();
+  enemymanager.Update(deltatime);
+
+  barrelmanager.Update(deltatime);
+
+  for (Vector2 &vector2 : barrelmanager.GetExplodingBarrels())
+  {
+    explosionmanager.AddExplosion(vector2);
+  }
+
+  barrelmanager.ResetExplodingBarrels();
+
+  barrelmanager.HandleBarrelRemoval();
+
+  explosionmanager.Update(deltatime);
+};

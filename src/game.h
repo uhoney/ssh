@@ -20,6 +20,9 @@ private:
   ExplosionManager explosionmanager{};
   int destroyed_enemies{0};
 
+  void UpdatePlayer(float deltatime);
+  void UpdateManagers(float deltatime);
+
 public:
   Game(AssetLoader &);
   ~Game();
@@ -30,7 +33,7 @@ public:
   void DrawNumberOfEnemies(); // NOTE: debug
 
   // NOTE: testing hitboxes
-  void CheckCollisions(std::vector<Barrel> &barrels,
+  void CheckCollisions(std::vector<Explosion> &explosions,
                        std::vector<Enemy> &enemies);
   int GetDestroyedEnemies();
 };

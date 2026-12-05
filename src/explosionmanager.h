@@ -10,6 +10,9 @@ class ExplosionManager
 private:
   std::vector<Explosion> explosions{};
 
+  void UpdateExplosions(float deltatime);
+  void RemoveExplosions();
+
 public:
   ExplosionManager();
 

@@ -1,21 +1,16 @@
 #include "barrelmanager.h"
 #include "barrel.h"
-#include "explosionmanager.h"
 #include "raylib.h"
 
 BarrelManager::BarrelManager(const Texture2D &texture) : texture(texture)
 {
   barrels.reserve(5);
+  exploding_barrels.reserve(3);
 };
 
 BarrelManager::~BarrelManager() {};
 
-void BarrelManager::Update(float deltatime, ExplosionManager &explosionmanager)
-{
-  UpdateCooldown(deltatime);
-  UpdateBarrels(deltatime);
-  HandleBarrelStatus(deltatime, explosionmanager);
-};
+void BarrelManager::Update(float deltatime) { UpdateBarrels(deltatime); };
 
 void BarrelManager::DrawBarrels() const
 {
@@ -28,44 +23,40 @@ void BarrelManager::DrawBarrels() const
   }
 };
 
-void BarrelManager::TryDropBarrel(Vector2 playerposition)
+void BarrelManager::AddBarrel(Vector2 playerposition, float depth_timer)
 {
-  if (barrels.size() < 5 && barrel_drop_cooldown <= 0.0f)
+  if (barrels.size() < 5)
   {
-    barrels.emplace_back(texture, playerposition);
-    barrel_drop_cooldown = BARREL_DROP_DELAY;
+    barrels.emplace_back(texture, playerposition, depth_timer);
   }
 };
 
 std::vector<Barrel> &BarrelManager::GetBarrels() { return barrels; };
-
-void BarrelManager::UpdateCooldown(float deltatime)
-{
-  if (barrel_drop_cooldown > 0.0f)
-  {
-    barrel_drop_cooldown -= deltatime;
-  }
-};
 
 void BarrelManager::UpdateBarrels(float deltatime)
 {
   for (auto &barrel : barrels)
   {
     barrel.Update(deltatime);
+
+    if (barrel.GetDestroy())
+    {
+      exploding_barrels.emplace_back(barrel.GetPosition());
+    }
   }
 };
 
-void BarrelManager::HandleBarrelStatus(float deltatime,
-                                       ExplosionManager &explosionmanager)
+void BarrelManager::HandleBarrelRemoval()
 {
-  for (Barrel &barrel : barrels)
-  {
-    if (barrel.GetDestroy())
-    {
-      explosionmanager.AddExplosion(barrel.GetPosition());
-    }
-  }
-
+  // NOTE: Apparently common removal tactic.
+  //  erase_if(container, [] (type) {conditon;})
   std::erase_if(barrels,
                 [](const Barrel &barrel) { return barrel.GetDestroy(); });
 };
+
+std::vector<Vector2> &BarrelManager::GetExplodingBarrels()
+{
+  return exploding_barrels;
+};
+
+void BarrelManager::ResetExplodingBarrels() { exploding_barrels.clear(); };

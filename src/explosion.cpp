@@ -31,4 +31,9 @@ void Explosion::Draw()
 
 void Explosion::SetDestroy() { destroy = true; };
 
-bool Explosion::GetDestroy() { return destroy; };
+bool Explosion::GetDestroy() const { return destroy; };
+
+Vector2 Explosion::GetPosition() const { return position; };
+
+// DEBUG: Just testing...
+float Explosion::GetRadius() const { return radius; };
