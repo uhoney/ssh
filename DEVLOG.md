@@ -1,3 +1,7 @@
+## 2026-12-5
+
+Been busy. Revert back with one commit to show working version that can use in main. Also put repo public so everyone can judge.
+
 ## 2026-11-25
 
 Added explosionmanager. Seems to be working.
