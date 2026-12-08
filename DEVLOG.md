@@ -1,9 +1,16 @@
+## 2026-12-8
+
+Lesson learned. Don't use rebase. It's just not worth the hassle. Thankfully only this file was in and out of phase.
+
+Now working:
+- Player can set depth timer (collision check only when barrel detonates)
+- Small indicator for drop barrel cooldown on left side of screen
+- Reworked object passing, now game class passes data/vectors instead of entire object
+
 ## 2026-12-5
 
 Been busy. Revert back with one commit to show working version that can use in main. Also put repo public so everyone can judge.
 
-<<<<<<< HEAD
-=======
 ## 2026-11-28
 
 Trying to decide if use the simple hitbox collision or depth timer on bombs. If timer not up, bombs can just glide through enemies. Some small refactor on code, easier to read. Divided long functions to smaller private ones on classes.
@@ -12,7 +19,6 @@ Trying to decide if use the simple hitbox collision or depth timer on bombs. If 
 
 - Figure out if you want to use depth timer or just simple hitbox collisions
 
->>>>>>> 11e7e99 (working build)
 ## 2026-11-25
 
 Added explosionmanager. Seems to be working.
