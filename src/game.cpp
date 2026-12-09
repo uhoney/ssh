@@ -147,7 +147,7 @@ void Game::DrawGameOverScreen()
   world.DrawSky();
   world.DrawForeground();
 
-  // TODO: Use images for text. WAAAAAY easier.
+  DrawText("GAME OVER!", 80, 50, 24, BLACK);
 
   EndTextureMode();
 

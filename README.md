@@ -1,6 +1,9 @@
 # Stupid submarine hunt - ssh
 
-Experimental game with raylib. Working on this with linux and windows. Handcrafted in the age of slop. 
+Experimental game with raylib. Win/linux.
+
+Purpose was to just learn more c++, raylib and game development in general. Main focus was to learn game logic and separation of logic.
+Sound fx was only thing that did not get implemented.
 
 Some goals for project:
  - Playable from start to finish
@@ -9,25 +12,25 @@ Some goals for project:
  - Some music and sound effects
  - Minimal or none of spaghetti = Readable code
 
-## STATUS : Work in progress
+## STATUS : Project closed
 ### [DEVLOG.md](DEVLOG.md)
 
 Working:
 - Player controls, drop barrels
 - Enemies spawning and movement
 - Explosions destroys objects, including player
-- Now a playable start and end
+- Has start and end
 
 Missing/Todo:
 - Music and sfx
-- Clean up classes, refactor ugly parts
+- Some parts could use refactoring
 
 
 ![ssh](/img/demo.png)
 
 ## How to play
 - Left/Right arrow - move player
-- 1/3     - drop bomb
+- 1/3     - press and hold to drop bomb
 
 ## Build
 Requires CMake 3.20, C++23 compiler (and Ninja).
@@ -40,7 +43,7 @@ git clone https://github.com/raysan5/raylib.git external/raylib
 
 ### Configure the project
 ```bash
-cmake -S . -B build build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 ```
 
 ### Build

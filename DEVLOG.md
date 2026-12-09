@@ -1,5 +1,11 @@
 ## 2026-12-9
 
+Last entry. Decided to close project. Achieved goals (excluding sfx). As a learning project it was fun :)
+
+I know it looks ugly, but this was about learning, not publishing a polished product.
+
+## 2026-12-9
+
 Lots of testing with fonts, revert back to default font. Also upscaling messed up font rendering.
 
 Added screens (menu, play, gameover)
