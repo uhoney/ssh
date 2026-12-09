@@ -1,7 +1,6 @@
 #include "assetloader.h"
 #include "game.h"
 #include "raylib.h"
-#include <cstddef>
 
 int main(void)
 {
@@ -11,9 +10,6 @@ int main(void)
   SetTraceLogLevel(LOG_DEBUG); // Raylib logs
   // SetExitKey(KEY_NULL);        // Disable default exit key (ESC)
   SetTargetFPS(30);
-
-  Font font = LoadFontEx("/font/PressStart2P.ttf", 16, NULL, 224);
-  SetTextureFilter(font.texture, TEXTURE_FILTER_BILINEAR);
 
   int return_flag{0};
 
@@ -29,7 +25,7 @@ int main(void)
     {
       Game game(assets);
 
-      while (!WindowShouldClose())
+      while (!WindowShouldClose() && return_flag != -1)
       {
         game.Start(GetFrameTime());
       }

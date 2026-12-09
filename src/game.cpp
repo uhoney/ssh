@@ -186,16 +186,6 @@ void Game::DrawMenuScreen()
   world.DrawSky();
   world.DrawForeground();
 
-  // TODO: Better to use images. Aligning text is a nightmare. Don't do it.
-  DrawText(TextFormat("Demo for exploring and learning raylib"),
-           20,
-           20,
-           14,
-           BLACK);
-  DrawText(TextFormat("Move: left/right"), 20, 40, 12, WHITE);
-  DrawText(TextFormat("Drop barrel: 1/3"), 20, 60, 12, WHITE);
-  DrawText(TextFormat("Hold 1/3 for longer prime"), 20, 80, 12, WHITE);
-
   EndTextureMode();
 
   // NOTE: finally draw 300x300 texture as 600x600 (window size)
@@ -206,6 +196,13 @@ void Game::DrawMenuScreen()
                  {0, 0},
                  0.0f,
                  WHITE);
+
+  // NOTE: Upscaling messed up font rendering
+  DrawText("Demo for exploring and learning raylib", 50, 50, 24, BLACK);
+  DrawText("Move: left/right", 10, 100, 20, WHITE);
+  DrawText("Drop barrel: press & hold 1/3", 10, 130, 20, WHITE);
+  DrawText("Press enter to start", 160, 300, 24, GREEN);
+
   EndDrawing();
 
   if (IsKeyReleased(KEY_ENTER))

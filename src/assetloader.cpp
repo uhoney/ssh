@@ -26,7 +26,7 @@ bool AssetLoader::LoadTextures()
   {
     if (!IsTextureValid(*texture))
     {
-      TraceLog(LOG_DEBUG, "Failed to load textures!");
+      TraceLog(LOG_ERROR, "Failed to load textures!");
       return false;
     }
   }

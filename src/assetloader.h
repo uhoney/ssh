@@ -18,6 +18,7 @@ public:
   ~AssetLoader();
 
   bool LoadTextures();
+  bool LoadFont();
   void FreeTextures();
 };
 
