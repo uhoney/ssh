@@ -27,6 +27,8 @@ public:
 
   void AddExplosion(Vector2 position);
   std::vector<Explosion> &GetExplosions();
+
+  void ResetEverything();
 };
 
 #endif

@@ -12,7 +12,12 @@ void Barrel::Update(float deltatime)
   position.y += speed * deltatime;
   depth_timer -= deltatime;
 
-  if (OutOfBounds() || depth_timer <= 0.0f)
+  // if (OutOfBounds() || depth_timer <= 0.0f)
+  // {
+  //   SetDestroy();
+  // }
+
+  if (depth_timer <= 0.0f)
   {
     SetDestroy();
   }

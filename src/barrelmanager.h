@@ -24,6 +24,8 @@ public:
   std::vector<Barrel> &GetBarrels();
   std::vector<Vector2> &GetExplodingBarrels();
   void ResetExplodingBarrels();
+
+  void ResetEverything();
 };
 
 #endif

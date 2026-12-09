@@ -32,6 +32,8 @@ public:
   void DrawEnemies();
 
   std::vector<Enemy> &GetEnemies();
+
+  void ResetEverything();
 };
 
 #endif

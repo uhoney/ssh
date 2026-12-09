@@ -1,4 +1,5 @@
 #include "player.h"
+#include "debug.h"
 #include "raylib.h"
 
 Player::Player(const Texture2D &player_texture)
@@ -23,7 +24,12 @@ void Player::Update(float deltatime)
   if (barrel_drop_allowed && IsKeyDown(KEY_ONE) ||
       barrel_drop_allowed && IsKeyDown(KEY_THREE))
   {
-    depth_timer += deltatime;
+    depthtimer_started = true;
+
+    if (depth_timer <= MAX_DEPTH_TIMER)
+    {
+      depth_timer += deltatime;
+    }
     TraceLog(LOG_DEBUG, "%.2f", depth_timer);
   }
 
@@ -31,12 +37,14 @@ void Player::Update(float deltatime)
   {
     HandleDropBarrel({position.x - (float)player_texture.width / 2, position.y},
                      depth_timer);
+    depthtimer_started = false;
   }
 
   if (IsKeyReleased(KEY_THREE) && barrel_drop_allowed)
   {
     HandleDropBarrel({position.x + (float)player_texture.width / 2, position.y},
                      depth_timer);
+    depthtimer_started = false;
   };
 };
 
@@ -84,8 +92,17 @@ void Player::Draw() const
       0.0f,
       WHITE);
 
-  // TODO: Test drop indicator drawing
+  if (DEBUG_HITBOXES)
+  {
+    DrawRectangleLinesEx(GetHitBox(), 1, RED);
+  }
+
   DrawDropIndicator();
+
+  if (depthtimer_started)
+  {
+    DrawDepthTimerIndicator();
+  }
 };
 
 void Player::ResetDropBarrels()
@@ -101,6 +118,8 @@ void Player::SetDepthTimer(float new_depth_timer)
 
 float Player::GetDepthTimer() { return depth_timer; };
 
+void Player::ResetDepthTimer() { depth_timer = MIN_DEPTH_TIMER; };
+
 void Player::DrawDropIndicator() const
 {
   float temp_indicator_left = 1.0f - (barrel_cooldown / BARREL_DROP_COOLDOWN);
@@ -110,4 +129,17 @@ void Player::DrawDropIndicator() const
 
   DrawRectangleRec(indicator_red, RED);
   DrawRectangleRec(indicator_green, GREEN);
+};
+
+void Player::DrawDepthTimerIndicator() const
+{
+  DrawText(TextFormat("priming: %.2f s", depth_timer), 190, 6, 14, BLACK);
+};
+
+Rectangle Player::GetHitBox() const
+{
+  return {position.x - (float)player_texture.width / 2,
+          position.y - (float)player_texture.height / 2,
+          (float)player_texture.width,
+          (float)player_texture.height / 2};
 };

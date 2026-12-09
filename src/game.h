@@ -12,6 +12,13 @@
 class Game
 {
 private:
+  enum class GameState
+  {
+    MENU,
+    PLAY,
+    GAME_OVER
+  };
+
   World world;
   Player player;
   RenderTexture2D screenbuffer;
@@ -19,20 +26,25 @@ private:
   EnemyManager enemymanager;
   ExplosionManager explosionmanager{};
   int destroyed_enemies{0};
+  GameState game_state = GameState::MENU;
+  float game_over_counter{0};
 
   void UpdatePlayer(float deltatime);
   void UpdateManagers(float deltatime);
+  void DrawGameOverScreen();
+  void DrawMenuScreen();
+  void ResetEverything();
 
 public:
   Game(AssetLoader &);
   ~Game();
 
+  void Start(float deltatime);
   void Update(float deltatime);
   void Draw();
 
-  void DrawNumberOfEnemies(); // NOTE: debug
+  void DrawNumberOfEnemies();
 
-  // NOTE: testing hitboxes
   void CheckCollisions(std::vector<Explosion> &explosions,
                        std::vector<Enemy> &enemies);
   int GetDestroyedEnemies();

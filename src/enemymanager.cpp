@@ -65,3 +65,5 @@ void EnemyManager::RemoveEnemies()
 {
   std::erase_if(enemies, [](const Enemy &enemy) { return enemy.GetDestroy(); });
 };
+
+void EnemyManager::ResetEverything() { enemies.clear(); };

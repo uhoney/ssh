@@ -46,3 +46,5 @@ void ExplosionManager::RemoveExplosions()
                 [](const Explosion &explosion)
                 { return explosion.GetDestroy(); });
 };
+
+void ExplosionManager::ResetEverything() { explosions.clear(); };

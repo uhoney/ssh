@@ -60,3 +60,9 @@ std::vector<Vector2> &BarrelManager::GetExplodingBarrels()
 };
 
 void BarrelManager::ResetExplodingBarrels() { exploding_barrels.clear(); };
+
+void BarrelManager::ResetEverything()
+{
+  barrels.clear();
+  exploding_barrels.clear();
+};

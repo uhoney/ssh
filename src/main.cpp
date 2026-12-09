@@ -1,6 +1,7 @@
 #include "assetloader.h"
 #include "game.h"
 #include "raylib.h"
+#include <cstddef>
 
 int main(void)
 {
@@ -11,23 +12,31 @@ int main(void)
   // SetExitKey(KEY_NULL);        // Disable default exit key (ESC)
   SetTargetFPS(30);
 
-  // Load sprites and sounds, quit if something goes wrong
-  AssetLoader assets{};
-  if (!assets.LoadTextures())
-  {
-    CloseWindow();
-    return -1;
-  }
+  Font font = LoadFontEx("/font/PressStart2P.ttf", 16, NULL, 224);
+  SetTextureFilter(font.texture, TEXTURE_FILTER_BILINEAR);
 
-  Game game(assets);
+  int return_flag{0};
 
-  while (!WindowShouldClose())
   {
-    game.Update(GetFrameTime());
-    game.Draw();
+    // Load sprites and sounds, quit if something goes wrong
+    AssetLoader assets{};
+    if (!assets.LoadTextures())
+    {
+      return_flag = -1;
+    }
+
+    else
+    {
+      Game game(assets);
+
+      while (!WindowShouldClose())
+      {
+        game.Start(GetFrameTime());
+      }
+    }
   }
 
   CloseWindow();
 
-  return 0;
+  return return_flag;
 }
