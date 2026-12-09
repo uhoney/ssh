@@ -1,9 +1,11 @@
 # Stupid submarine hunt - ssh
 
-Experimental game with raylib. Win/linux.
+Experimental game with raylib. Win/linux. It's stupid because it's so simple and small.
 
 Purpose was to just learn more c++, raylib and game development in general. Main focus was to learn game logic and separation of logic.
 Sound fx was only thing that did not get implemented.
+
+Technically this was not my first game (group project on Unreal Engine). But this was my first attempt to make a simple game without an game engine.
 
 Some goals for project:
  - Playable from start to finish
