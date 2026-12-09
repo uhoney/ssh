@@ -1,3 +1,17 @@
+## 2026-12-9
+
+Lots of testing with fonts, revert back to default font. Also upscaling messed up font rendering.
+
+Added screens (menu, play, gameover)
+Visual cue for priming barrels
+Game ends when player dies (quitting game not implemented yet)
+Small refactors, fixed bugs ()
+
+### FNT:
+
+- Add option to quit game
+- Try out sound effects
+
 ## 2026-12-8
 
 Lesson learned. Don't use rebase. It's just not worth the hassle. Thankfully only this file was in and out of phase.
