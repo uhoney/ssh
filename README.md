@@ -13,14 +13,15 @@ Some goals for project:
 ### [DEVLOG.md](DEVLOG.md)
 
 Working:
-- Player controls, drop bombs
+- Player controls, drop barrels
 - Enemies spawning and movement
-- Collision destroys objects
+- Explosions destroys objects, including player
+- Now a playable start and end
 
-Todo:
+Missing/Todo:
 - Music and sfx
-- Particle effects ?
-- What ends the game ?
+- Clean up classes, refactor ugly parts
+
 
 ![ssh](/img/demo.png)
 
